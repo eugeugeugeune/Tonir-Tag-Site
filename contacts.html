@@ -4,8 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Запись онлайн — TONIR TAG</title>
-<meta name="description" content="Онлайн-запись в TONIR TAG. Выберите услугу, дату и удобное время.">
+<title>Онлайн-запись — TONIR TAG</title>
+<meta name="description" content="Онлайн-запись в TONIR TAG, Таганрог.">
 <link rel="stylesheet" href="style.css">
 
 <style>
@@ -19,18 +19,25 @@
 }
 .booking h2 { margin-bottom: 12px; }
 .booking-intro { color: #a5abad; margin-bottom: 30px; }
+
 .booking-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 20px;
 }
-.booking-field { display: flex; flex-direction: column; gap: 9px; }
+.booking-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
 .booking-field.full { grid-column: 1 / -1; }
 .booking-field label { color: #d7d0c3; font-size: 13px; }
+
 .booking-field input,
 .booking-field select,
 .booking-field textarea {
     width: 100%;
+    min-height: 51px;
     padding: 15px;
     background: #0c0f10;
     border: 1px solid #353b3d;
@@ -38,13 +45,55 @@
     color: #fff;
     font: inherit;
     outline: none;
+    box-sizing: border-box;
 }
+
 .booking-field input:focus,
 .booking-field select:focus,
 .booking-field textarea:focus {
     border-color: #c4a879;
 }
-.booking-field textarea { min-height: 100px; resize: vertical; }
+
+.booking-field textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.booking-field select {
+    cursor: pointer;
+}
+
+.date-picker-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.date-picker-wrapper input {
+    cursor: pointer;
+    color-scheme: dark;
+    padding-right: 48px;
+}
+
+.date-picker-wrapper::after {
+    content: "▣";
+    position: absolute;
+    right: 17px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #c4a879;
+    pointer-events: none;
+    font-size: 19px;
+}
+
+.date-picker-wrapper input::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+}
+
 .booking-submit {
     width: 100%;
     margin-top: 25px;
@@ -52,6 +101,12 @@
     cursor: pointer;
     font: inherit;
 }
+
+.booking-submit:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
 .booking-message {
     display: none;
     margin-top: 20px;
@@ -75,6 +130,7 @@
     color: #888f91;
     line-height: 1.5;
 }
+
 @media(max-width:600px) {
     .booking { padding: 23px 17px; }
     .booking-grid { grid-template-columns: 1fr; }
@@ -146,7 +202,9 @@
 
 <div class="booking-field">
 <label for="date">Дата записи *</label>
+<div class="date-picker-wrapper">
 <input id="date" name="date" type="date" required>
+</div>
 </div>
 
 <div class="booking-field">
@@ -235,6 +293,17 @@ const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
     .toISOString().split("T")[0];
 
 dateInput.min = localToday;
+
+// Открываем календарь при нажатии на всю область поля
+dateInput.addEventListener("click", function() {
+    if (typeof dateInput.showPicker === "function") {
+        try {
+            dateInput.showPicker();
+        } catch (error) {
+            // Браузер может не разрешить повторное открытие календаря
+        }
+    }
+});
 
 window.handleAvailability = function(data) {
     timeSelect.innerHTML = "";
