@@ -4,12 +4,89 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Контакты — TONIR TAG</title>
-<meta name="description" content="Контакты TONIR TAG, Таганрог, Мариупольское шоссе, 39.">
+<title>Запись онлайн — TONIR TAG</title>
+<meta name="description" content="Онлайн-запись в TONIR TAG. Выберите услугу, дату и удобное время.">
 <link rel="stylesheet" href="style.css">
+
+<style>
+.booking {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 40px;
+    background: #141719;
+    border: 1px solid #303537;
+    border-radius: 18px;
+}
+.booking h2 { margin-bottom: 12px; }
+.booking-intro { color: #a5abad; margin-bottom: 30px; }
+.booking-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+.booking-field { display: flex; flex-direction: column; gap: 9px; }
+.booking-field.full { grid-column: 1 / -1; }
+.booking-field label { color: #d7d0c3; font-size: 13px; }
+.booking-field input,
+.booking-field select,
+.booking-field textarea {
+    width: 100%;
+    padding: 15px;
+    background: #0c0f10;
+    border: 1px solid #353b3d;
+    border-radius: 9px;
+    color: #fff;
+    font: inherit;
+    outline: none;
+}
+.booking-field input:focus,
+.booking-field select:focus,
+.booking-field textarea:focus {
+    border-color: #c4a879;
+}
+.booking-field textarea { min-height: 100px; resize: vertical; }
+.booking-submit {
+    width: 100%;
+    margin-top: 25px;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+}
+.booking-message {
+    display: none;
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: 9px;
+    line-height: 1.5;
+}
+.booking-message.success {
+    display: block;
+    background: #183326;
+    color: #a9e3bd;
+}
+.booking-message.error {
+    display: block;
+    background: #3a2020;
+    color: #ffc0c0;
+}
+.booking-note {
+    margin-top: 15px;
+    font-size: 12px;
+    color: #888f91;
+    line-height: 1.5;
+}
+@media(max-width:600px) {
+    .booking { padding: 23px 17px; }
+    .booking-grid { grid-template-columns: 1fr; }
+    .booking-field.full { grid-column: auto; }
+}
+</style>
 </head>
+
 <body>
-<header><div class="container nav">
+
+<header>
+<div class="container nav">
 <a class="logo" href="index.html">TONIR <span>TAG</span></a>
 <nav class="nav-links">
 <a href="index.html">Главная</a>
@@ -19,37 +96,266 @@
 <a class="active" href="contacts.html">Контакты</a>
 </nav>
 <a class="phone" href="tel:+79289880093">+7 928 988-00-93</a>
-</div></header>
+</div>
+</header>
 
-<div class="page-hero"><div class="container">
-<div class="section-label">TONIR TAG / CONTACTS</div>
-<h1>БУДЕМ <span>НА СВЯЗИ</span></h1>
-<p>Свяжитесь с нами, чтобы обсудить услугу и выбрать удобное время.</p>
-</div></div>
+<div class="page-hero">
+<div class="container">
+<div class="section-label">TONIR TAG / ONLINE BOOKING</div>
+<h1>ОНЛАЙН-<span>ЗАПИСЬ</span></h1>
+<p>Оставьте заявку прямо на сайте. Мы свяжемся с вами для подтверждения записи.</p>
+</div>
+</div>
 
-<section><div class="container contact-grid">
+<section>
+<div class="container">
+
+<form class="booking" id="bookingForm">
+<div class="section-label">TONIR TAG / BOOKING</div>
+<h2>ЗАПИСАТЬСЯ НА УСЛУГУ</h2>
+<p class="booking-intro">Заполните форму, чтобы выбрать удобное время посещения.</p>
+
+<div class="booking-grid">
+
+<div class="booking-field">
+<label for="name">Ваше имя *</label>
+<input id="name" name="name" type="text" placeholder="Как к вам обращаться" required>
+</div>
+
+<div class="booking-field">
+<label for="phone">Номер телефона *</label>
+<input id="phone" name="phone" type="tel" placeholder="+7 999 123-45-67" required>
+</div>
+
+<div class="booking-field full">
+<label for="car">Автомобиль</label>
+<input id="car" name="car" type="text" placeholder="Например, Toyota Camry">
+</div>
+
+<div class="booking-field full">
+<label for="service">Выберите услугу *</label>
+<select id="service" name="service" required>
+<option value="">Выберите услугу</option>
+<option>Полировка кузова</option>
+<option>Керамическое покрытие</option>
+<option>Химчистка салона</option>
+<option>Оклейка плёнкой</option>
+<option>Комплексный детейлинг</option>
+</select>
+</div>
+
+<div class="booking-field">
+<label for="date">Дата записи *</label>
+<input id="date" name="date" type="date" required>
+</div>
+
+<div class="booking-field">
+<label for="time">Свободное время *</label>
+<select id="time" name="time" required disabled>
+<option value="">Сначала выберите дату</option>
+</select>
+</div>
+
+<div class="booking-field full">
+<label for="comment">Комментарий</label>
+<textarea id="comment" name="comment" placeholder="Дополнительная информация, пожелания..."></textarea>
+</div>
+
+</div>
+
+<button class="btn booking-submit" id="submitButton" type="submit">
+ОТПРАВИТЬ ЗАЯВКУ
+</button>
+
+<div id="bookingMessage" class="booking-message"></div>
+
+<p class="booking-note">
+Отправляя заявку, вы соглашаетесь на обработку указанных данных для связи с вами.
+Запись считается подтверждённой после обратной связи от студии.
+</p>
+</form>
+
+</div>
+</section>
+
+<section>
+<div class="container contact-grid">
+
 <div>
 <div class="section-label">НАШИ КОНТАКТЫ</div>
 <h2>ЖДЁМ ВАС</h2>
-<div class="contact-item"><small>АДРЕС</small><p>Таганрог, Мариупольское шоссе, 39</p></div>
-<div class="contact-item"><small>ТЕЛЕФОН</small><p><a href="tel:+79289880093">+7 928 988-00-93</a></p></div>
-<div class="contact-item"><small>TELEGRAM</small><p><a href="https://t.me/TonirTag_Bot">Запись через Telegram ↗</a></p></div>
-<div class="contact-item"><small>РЕЖИМ РАБОТЫ</small><p>По предварительной записи</p></div>
-<div style="margin-top:25px" class="buttons">
-<a class="btn" href="tel:+79289880093">Позвонить</a>
-<a class="btn btn-outline" href="https://t.me/TonirTag_Bot">Открыть Telegram</a>
+
+<div class="contact-item">
+<small>АДРЕС</small>
+<p>Таганрог, Мариупольское шоссе, 39</p>
+</div>
+
+<div class="contact-item">
+<small>ТЕЛЕФОН</small>
+<p><a href="tel:+79289880093">+7 928 988-00-93</a></p>
+</div>
+
+<div class="contact-item">
+<small>РЕЖИМ РАБОТЫ</small>
+<p>По предварительной записи</p>
 </div>
 </div>
+
 <div class="map">
 <div class="section-label">МЫ НА КАРТЕ</div>
 <h2>ТАГАНРОГ</h2>
 <p class="muted" style="margin:15px 0 25px">Мариупольское шоссе, 39</p>
-<a class="btn" target="_blank" rel="noopener" href="https://yandex.ru/maps/?text=Таганрог%20Мариупольское%20шоссе%2039">Построить маршрут ↗</a>
+<a class="btn" target="_blank" rel="noopener"
+href="https://yandex.ru/maps/?text=Таганрог%20Мариупольское%20шоссе%2039">
+ПОСТРОИТЬ МАРШРУТ ↗
+</a>
 </div>
-</div></section>
 
-<footer><div class="container footer-inner">
+</div>
+</section>
+
+<footer>
+<div class="container footer-inner">
 <a class="logo" href="index.html">TONIR <span>TAG</span></a>
 <p>Демонстрационный сайт · Таганрог</p>
-</div></footer>
-</body></html>
+</div>
+</footer>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbzyzO-m3wAZkiOTpzD8i4Xd369lt9IdVPe6IHfQ4FR2sxzv07TsD3Fjm6Cf3k2fcHts0w/exec";
+
+const dateInput = document.getElementById("date");
+const timeSelect = document.getElementById("time");
+const form = document.getElementById("bookingForm");
+const message = document.getElementById("bookingMessage");
+const submitButton = document.getElementById("submitButton");
+
+const today = new Date();
+const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+    .toISOString().split("T")[0];
+
+dateInput.min = localToday;
+
+window.handleAvailability = function(data) {
+    timeSelect.innerHTML = "";
+
+    if (!data || !data.ok) {
+        timeSelect.disabled = true;
+        timeSelect.innerHTML = '<option value="">Не удалось загрузить время</option>';
+        return;
+    }
+
+    const occupied = data.occupied || [];
+    const selectedDate = dateInput.value;
+    const now = new Date();
+
+    let available = 0;
+
+    for (let minutes = 9 * 60; minutes < 18 * 60; minutes += 30) {
+        const hours = String(Math.floor(minutes / 60)).padStart(2, "0");
+        const mins = String(minutes % 60).padStart(2, "0");
+        const slot = hours + ":" + mins;
+
+        if (occupied.includes(slot)) continue;
+
+        if (selectedDate === localToday) {
+            const slotDate = new Date(selectedDate + "T" + slot + ":00");
+            if (slotDate <= now) continue;
+        }
+
+        const option = document.createElement("option");
+        option.value = slot;
+        option.textContent = slot;
+        timeSelect.appendChild(option);
+        available++;
+    }
+
+    if (!available) {
+        timeSelect.innerHTML = '<option value="">Свободного времени нет</option>';
+        timeSelect.disabled = true;
+    } else {
+        timeSelect.disabled = false;
+    }
+};
+
+dateInput.addEventListener("change", function() {
+    timeSelect.disabled = true;
+    timeSelect.innerHTML = '<option value="">Загружаем время...</option>';
+
+    if (!dateInput.value) return;
+
+    const oldScript = document.getElementById("availabilityScript");
+    if (oldScript) oldScript.remove();
+
+    const script = document.createElement("script");
+    script.id = "availabilityScript";
+    script.src = API_URL +
+        "?action=availability&date=" +
+        encodeURIComponent(dateInput.value) +
+        "&callback=handleAvailability";
+
+    script.onerror = function() {
+        timeSelect.innerHTML = '<option value="">Ошибка загрузки времени</option>';
+    };
+
+    document.body.appendChild(script);
+});
+
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    message.className = "booking-message";
+    message.textContent = "";
+
+    const data = {
+        name: document.getElementById("name").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        car: document.getElementById("car").value.trim(),
+        service: document.getElementById("service").value,
+        date: dateInput.value,
+        time: timeSelect.value,
+        comment: document.getElementById("comment").value.trim()
+    };
+
+    if (!data.time) {
+        message.className = "booking-message error";
+        message.textContent = "Пожалуйста, выберите свободное время.";
+        return;
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = "ОТПРАВКА...";
+
+    try {
+        await fetch(API_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: {
+                "Content-Type": "text/plain;charset=UTF-8"
+            },
+            body: JSON.stringify(data)
+        });
+
+        message.className = "booking-message success";
+        message.textContent =
+            "Заявка отправлена! Спасибо. Ожидайте звонка для подтверждения записи.";
+
+        form.reset();
+        dateInput.min = localToday;
+        timeSelect.disabled = true;
+        timeSelect.innerHTML = '<option value="">Сначала выберите дату</option>';
+
+    } catch (error) {
+        message.className = "booking-message error";
+        message.textContent =
+            "Не удалось отправить заявку. Попробуйте ещё раз или позвоните нам.";
+
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "ОТПРАВИТЬ ЗАЯВКУ";
+    }
+});
+</script>
+
+</body>
+</html>
