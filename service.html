@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11110f">
+<meta name="description" content="Профессиональные услуги детейлинга TONIR TAG в Таганроге.">
+<title>Услуги TONIR TAG</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.service-intro{padding:90px 0 65px;background:linear-gradient(120deg,#211f19,#11110f)}
+.service-intro h1{max-width:850px}
+.service-content{display:grid;grid-template-columns:1.5fr 1fr;gap:50px;align-items:start}
+.service-block{margin-bottom:38px}
+.service-block h2{font-size:30px;margin-bottom:17px}
+.service-block p{color:#bcb9af;margin-bottom:12px}
+.service-list{list-style:none;display:grid;gap:13px}
+.service-list li{padding:15px 18px;background:var(--panel);border:1px solid var(--line);color:#d9d6cd}
+.service-list li::before{content:"✦";color:var(--gold);margin-right:12px}
+.service-aside{background:var(--panel);border:1px solid var(--line);padding:30px;position:sticky;top:110px}
+.service-aside .price{font-size:25px;margin:12px 0 20px}
+.step{display:flex;gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
+.step-number{color:var(--gold);font-family:Georgia,serif;font-size:30px}
+.step p{color:var(--muted);font-size:13px;margin-top:5px}
+.service-note{font-size:12px;color:var(--muted);margin-top:20px}
+@media(max-width:750px){
+.service-content{grid-template-columns:1fr}
+.service-aside{position:static}
+.service-intro{padding:65px 0 45px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="container nav">
+<a href="index.html" class="logo">TONIR <span>TAG</span></a>
+<nav class="nav-links">
+<a href="index.html">Главная</a>
+<a href="services.html" class="active">Услуги</a>
+<a href="gallery.html">Галерея</a>
+<a href="about.html">О студии</a>
+<a href="contacts.html">Контакты</a>
+</nav>
+<a class="phone" href="tel:+79289880093">+7 928 988-00-93</a>
+</div>
+</header>
+
+<main>
+<section class="service-intro">
+<div class="container">
+<p class="eyebrow">TONIR TAG / НАШИ УСЛУГИ</p>
+<h1 id="service-title">Детейлинг автомобиля</h1>
+<p class="lead" id="service-subtitle"></p>
+</div>
+</section>
+
+<section>
+<div class="container service-content">
+<div>
+<div class="service-block">
+<p class="section-label">01 / ОПИСАНИЕ</p>
+<h2>Что входит в услугу</h2>
+<p id="service-description"></p>
+</div>
+
+<div class="service-block">
+<p class="section-label">02 / ПРОЦЕСС</p>
+<h2>Этапы выполнения</h2>
+<div id="service-steps"></div>
+</div>
+
+<div class="service-block">
+<p class="section-label">03 / МАТЕРИАЛЫ И ОБОРУДОВАНИЕ</p>
+<h2>Чем выполняются работы</h2>
+<ul class="service-list" id="service-tools"></ul>
+</div>
+
+<div class="service-block">
+<p class="section-label">04 / РЕЗУЛЬТАТ</p>
+<h2>Что вы получаете</h2>
+<p id="service-result"></p>
+</div>
+</div>
+
+<aside class="service-aside">
+<p class="section-label">ЗАПИСЬ НА УСЛУГУ</p>
+<h3 id="aside-title">Детейлинг</h3>
+<p class="muted" style="margin-top:12px">Стоимость зависит от состояния автомобиля, его размера и объёма работ.</p>
+<div class="price" id="service-price"></div>
+<a class="btn" id="booking-link" href="https://t.me/TonirTag_Bot" target="_blank">Записаться</a>
+<p class="service-note">Точную стоимость и сроки уточняйте у специалиста после оценки автомобиля.</p>
+</aside>
+</div>
+</section>
+
+<section style="background:#191916">
+<div class="container">
+<p class="section-label">TONIR TAG</p>
+<h2>Ваш автомобиль заслуживает большего</h2>
+<p class="lead">Подберём подходящий вариант ухода и ответим на ваши вопросы.</p>
+<a href="https://t.me/TonirTag_Bot" class="btn" target="_blank">Оставить заявку</a>
+<a href="services.html" class="btn btn-outline" style="margin-left:10px">Все услуги</a>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container footer-inner">
+<a href="index.html" class="logo">TONIR <span>TAG</span></a>
+<p>Таганрог · Мариупольское шоссе, 39</p>
+<p>© TONIR TAG</p>
+</div>
+</footer>
+
+<script>
+const services = {
+polishing: {
+title:"Полировка кузова",
+subtitle:"Возвращаем лакокрасочному покрытию глубину цвета, блеск и ухоженный внешний вид.",
+description:"Полировка кузова позволяет уменьшить видимость мелких царапин, следов моек, потертостей и других дефектов лакокрасочного покрытия. Перед началом работ оценивается состояние поверхности и подбирается подходящая технология.",
+price:"от 12 000 ₽",
+steps:[
+["01","Осмотр кузова","Оцениваем состояние лакокрасочного покрытия и характер дефектов."],
+["02","Мойка и очистка","Удаляем загрязнения с поверхности кузова и подготавливаем автомобиль."],
+["03","Подготовка поверхности","При необходимости выполняем очистку от въевшихся загрязнений и обезжиривание."],
+["04","Полировка","Подбираем полировальную машинку, круги и абразивность паст под состояние покрытия."],
+["05","Финишная обработка","Удаляем остатки составов и проверяем результат при освещении."]
+],
+tools:["Роторные и эксцентриковые полировальные машинки","Полировальные круги различной жёсткости","Абразивные и финишные полировальные пасты","Микрофибровые полотенца и контрольное освещение","Средства для очистки и обезжиривания поверхности"],
+result:"Более ровный визуальный вид лакокрасочного покрытия, улучшение блеска и уменьшение заметности подходящих для полировки дефектов. Глубокие царапины и повреждения до грунта полировкой не устраняются."
+},
+ceramic: {
+title:"Керамическое покрытие",
+subtitle:"Защита кузова и выразительный блеск с помощью специальных защитных составов.",
+description:"Керамическое покрытие наносится на подготовленную поверхность автомобиля. Оно создаёт дополнительный защитный слой, облегчает уход за кузовом и помогает сохранить привлекательный внешний вид.",
+price:"от 15 000 ₽",
+steps:[
+["01","Осмотр автомобиля","Проверяем состояние лакокрасочного покрытия."],
+["02","Мойка и очистка","Удаляем дорожные загрязнения и остатки прежних защитных составов."],
+["03","Подготовка ЛКП","При необходимости выполняем полировку и обезжиривание."],
+["04","Нанесение состава","Равномерно наносим защитный состав по технологии производителя."],
+["05","Контроль покрытия","Проверяем равномерность нанесения и соблюдаем необходимое время выдержки."]
+],
+tools:["Керамические защитные составы","Аппликаторы для нанесения","Обезжиривающие составы","Микрофибровые полотенца","Контрольное освещение"],
+result:"Кузов получает дополнительный защитный слой, выраженный блеск и более простой повседневный уход. Срок службы зависит от конкретного состава, подготовки и условий эксплуатации."
+},
+cleaning: {
+title:"Химчистка салона",
+subtitle:"Глубокая очистка интерьера и возвращение салону ухоженного вида.",
+description:"Химчистка направлена на удаление загрязнений из тканевых, ковровых и других подходящих для влажной очистки поверхностей салона. Способ обработки выбирается с учётом материала и состояния элементов.",
+price:"от 7 000 ₽",
+steps:[
+["01","Осмотр салона","Определяем типы материалов и наиболее загрязнённые участки."],
+["02","Сухая уборка","Удаляем пыль, песок и свободные загрязнения."],
+["03","Нанесение очистителей","Подбираем специальные составы для конкретных материалов."],
+["04","Глубокая очистка","Обрабатываем поверхности щётками и подходящим оборудованием."],
+["05","Сушка и контроль","Удаляем остатки влаги и проверяем качество очистки."]
+],
+tools:["Профессиональные очистители интерьера","Моющий экстрактор для подходящих тканей","Щётки различной жёсткости","Пылесос и микрофибровые салфетки","Составы для ухода за пластиком и кожей"],
+result:"Более чистый и свежий интерьер, удаление многих бытовых загрязнений и улучшение внешнего вида материалов. Удаление старых пятен и запахов зависит от их происхождения и состояния обивки."
+},
+film: {
+title:"Оклейка автомобиля плёнкой",
+subtitle:"Защита отдельных элементов или кузова с помощью автомобильных плёнок.",
+description:"Оклейка позволяет защитить выбранные элементы кузова от повседневных внешних воздействий или изменить их внешний вид. Тип плёнки и объём работ определяются индивидуально.",
+price:"от 5 000 ₽",
+steps:[
+["01","Подбор материала","Определяем тип плёнки и элементы, которые необходимо оклеить."],
+["02","Подготовка кузова","Очищаем и подготавливаем поверхность."],
+["03","Раскрой материала","Подготавливаем плёнку с учётом геометрии деталей."],
+["04","Нанесение","Аккуратно укладываем материал, удаляем воздух и формируем края."],
+["05","Проверка","Контролируем качество прилегания и обработку краёв."]
+],
+tools:["Автомобильные защитные и декоративные плёнки","Монтажные ракели и шпатели","Ножи и инструменты для раскроя","Монтажные растворы и очистители","Инструменты для обработки краёв"],
+result:"Оклеенные элементы получают дополнительную защиту или новый внешний вид в зависимости от выбранного материала. Конкретные свойства определяются типом плёнки."
+},
+detailing: {
+title:"Комплексный детейлинг",
+subtitle:"Комплексный уход за автомобилем с учётом состояния кузова и интерьера.",
+description:"Комплексный детейлинг объединяет несколько процедур по уходу за автомобилем. Состав комплекса определяется после осмотра: можно включить работы с кузовом, салоном и защитными покрытиями.",
+price:"от 10 000 ₽",
+steps:[
+["01","Осмотр автомобиля","Определяем состояние кузова, салона и потребности автомобиля."],
+["02","Составление плана","Подбираем необходимые процедуры и согласовываем объём работ."],
+["03","Работы с кузовом","При необходимости выполняем очистку, полировку и защитную обработку."],
+["04","Работы с салоном","Проводим уборку и очистку подходящих поверхностей интерьера."],
+["05","Финальная проверка","Проверяем качество выполненных процедур."]
+],
+tools:["Профессиональная автохимия","Полировальное оборудование и круги","Инструменты для очистки салона","Микрофибра и специальные аппликаторы","Защитные составы по выбранному комплексу"],
+result:"Автомобиль получает комплексный уход в соответствии с согласованным перечнем работ. Итоговый результат и стоимость зависят от состояния машины и выбранных процедур."
+}
+};
+
+const params = new URLSearchParams(location.search);
+const type = params.get("type") || "polishing";
+const service = services[type] || services.polishing;
+
+document.title = service.title + " — TONIR TAG";
+document.getElementById("service-title").textContent = service.title;
+document.getElementById("service-subtitle").textContent = service.subtitle;
+document.getElementById("service-description").textContent = service.description;
+document.getElementById("aside-title").textContent = service.title;
+document.getElementById("service-price").textContent = service.price;
+document.getElementById("service-result").textContent = service.result;
+
+document.getElementById("service-steps").innerHTML = service.steps.map(step =>
+`<div class="step"><div class="step-number">${step[0]}</div><div><strong>${step[1]}</strong><p>${step[2]}</p></div></div>`
+).join("");
+
+document.getElementById("service-tools").innerHTML = service.tools.map(tool =>
+`<li>${tool}</li>`
+).join("");
+</script>
+</body>
+</html>
