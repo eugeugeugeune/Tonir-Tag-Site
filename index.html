@@ -4,12 +4,53 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11110f">
 <title>TONIR TAG — Детейлинг в Таганроге</title>
 <meta name="description" content="TONIR TAG — детейлинг, полировка, керамика, химчистка и защитная плёнка в Таганроге.">
 <link rel="stylesheet" href="style.css">
+
+<style>
+.service-card{
+display:block;
+color:inherit;
+transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+.service-card:hover{
+transform:translateY(-7px);
+border-color:var(--gold);
+box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
+.service-card img{
+transition:transform .6s ease,filter .4s ease;
+}
+.service-card:hover img{
+transform:scale(1.045);
+filter:brightness(.85);
+}
+.service-more{
+display:inline-flex;
+align-items:center;
+gap:12px;
+color:var(--gold);
+font-size:11px;
+letter-spacing:1.5px;
+text-transform:uppercase;
+margin-top:20px;
+}
+.service-more span{
+transition:transform .3s ease;
+font-size:18px;
+}
+.service-card:hover .service-more span{
+transform:translateX(7px);
+}
+</style>
 </head>
+
 <body>
-<header><div class="container nav">
+
+<header>
+<div class="container nav">
 <a class="logo" href="index.html">TONIR <span>TAG</span></a>
 <nav class="nav-links">
 <a class="active" href="index.html">Главная</a>
@@ -19,10 +60,13 @@
 <a href="contacts.html">Контакты</a>
 </nav>
 <a class="phone" href="tel:+79289880093">+7 928 988-00-93</a>
-</div></header>
+</div>
+</header>
 
 <main>
-<section class="hero"><div class="container hero-content">
+
+<section class="hero">
+<div class="container hero-content">
 <div class="eyebrow">ТАГАНРОГ · PREMIUM DETAILING</div>
 <h1>БЕЗУПРЕЧНЫЙ<br><span>ВИД.</span><br>БЕЗ КОМПРОМИССОВ.</h1>
 <p class="lead">Профессиональный уход за автомобилем. Восстанавливаем блеск, защищаем кузов и подчёркиваем характер каждой машины.</p>
@@ -30,33 +74,60 @@
 <a class="btn" href="https://t.me/TonirTag_Bot">Записаться ↗</a>
 <a class="btn btn-outline" href="services.html">Наши услуги</a>
 </div>
-</div></section>
+</div>
+</section>
 
-<section><div class="container">
+<section>
+<div class="container">
 <div class="section-head">
 <div class="section-label">TONIR TAG / SERVICES</div>
 <h2>УХОД, КОТОРЫЙ ВИДНО</h2>
 <p class="muted" style="margin-top:15px">Подберём решение под состояние автомобиля и желаемый результат.</p>
 </div>
-<div class="cards">
-<article class="card">
-<img src="https://images.unsplash.com/photo-1632823471565-1ecdf5c7e9e9?auto=format&fit=crop&w=900&q=80" alt="Полировка">
-<div class="card-body"><h3>Полировка кузова</h3><p>Восстановление блеска и глубины цвета.</p><div class="price">от 12 000 ₽</div></div>
-</article>
-<article class="card">
-<img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=900&q=80" alt="Керамика">
-<div class="card-body"><h3>Керамика</h3><p>Защитное покрытие и гидрофобный эффект.</p><div class="price">от 15 000 ₽</div></div>
-</article>
-<article class="card">
-<img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=900&q=80" alt="Химчистка">
-<div class="card-body"><h3>Химчистка</h3><p>Деликатная очистка интерьера.</p><div class="price">от 7 000 ₽</div></div>
-</article>
-</div>
-<p class="note">Цены демонстрационные. <a href="services.html" style="color:var(--gold)">Все услуги и цены →</a></p>
-<div style="margin-top:30px"><a class="btn btn-outline" href="services.html">Смотреть все услуги</a></div>
-</div></section>
 
-<section style="background:#191916"><div class="container split">
+<div class="cards">
+
+<a class="card service-card" href="service.html?type=polishing">
+<img src="https://images.unsplash.com/photo-1632823471565-1ecdf5c7e9e9?auto=format&fit=crop&w=900&q=80" alt="Полировка кузова">
+<div class="card-body">
+<h3>Полировка кузова</h3>
+<p>Восстановление блеска и глубины цвета.</p>
+<div class="price">от 12 000 ₽</div>
+<div class="service-more">Подробнее <span>→</span></div>
+</div>
+</a>
+
+<a class="card service-card" href="service.html?type=ceramic">
+<img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=900&q=80" alt="Керамическое покрытие">
+<div class="card-body">
+<h3>Керамика</h3>
+<p>Защитное покрытие и гидрофобный эффект.</p>
+<div class="price">от 15 000 ₽</div>
+<div class="service-more">Подробнее <span>→</span></div>
+</div>
+</a>
+
+<a class="card service-card" href="service.html?type=cleaning">
+<img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=900&q=80" alt="Химчистка салона">
+<div class="card-body">
+<h3>Химчистка</h3>
+<p>Деликатная очистка интерьера.</p>
+<div class="price">от 7 000 ₽</div>
+<div class="service-more">Подробнее <span>→</span></div>
+</div>
+</a>
+
+</div>
+
+<p class="note">Цены демонстрационные. <a href="services.html" style="color:var(--gold)">Все услуги и цены →</a></p>
+<div style="margin-top:30px">
+<a class="btn btn-outline" href="services.html">Смотреть все услуги</a>
+</div>
+</div>
+</section>
+
+<section style="background:#191916">
+<div class="container split">
 <div>
 <div class="section-label">OUR WORKS</div>
 <h2>РЕЗУЛЬТАТ В ДЕТАЛЯХ</h2>
@@ -64,9 +135,11 @@
 <a class="btn" href="gallery.html">Открыть галерею ↗</a>
 </div>
 <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1100&q=85" alt="Автомобиль">
-</div></section>
+</div>
+</section>
 
-<section><div class="container split">
+<section>
+<div class="container split">
 <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1100&q=85" alt="Детейлинг автомобиля">
 <div>
 <div class="section-label">ABOUT TONIR TAG</div>
@@ -74,15 +147,23 @@
 <p class="muted" style="margin:20px 0 25px">Детейлинг — это забота о внешнем виде автомобиля, аккуратность и внимание к мелочам.</p>
 <a class="btn btn-outline" href="about.html">О студии</a>
 </div>
-</div></section>
+</div>
+</section>
 
-<section style="background:#191916"><div class="container">
+<section style="background:#191916">
+<div class="container">
 <div class="section-label">CONTACTS</div>
 <h2>МЫ ЖДЁМ ВАС</h2>
 <div class="contact-grid" style="margin-top:30px">
 <div>
-<div class="contact-item"><small>АДРЕС</small><p>Таганрог, Мариупольское шоссе, 39</p></div>
-<div class="contact-item"><small>ТЕЛЕФОН</small><p><a href="tel:+79289880093">+7 928 988-00-93</a></p></div>
+<div class="contact-item">
+<small>АДРЕС</small>
+<p>Таганрог, Мариупольское шоссе, 39</p>
+</div>
+<div class="contact-item">
+<small>ТЕЛЕФОН</small>
+<p><a href="tel:+79289880093">+7 928 988-00-93</a></p>
+</div>
 <div class="buttons" style="margin-top:25px">
 <a class="btn" href="https://t.me/TonirTag_Bot">Записаться ↗</a>
 <a class="btn btn-outline" href="contacts.html">Все контакты</a>
@@ -95,12 +176,18 @@
 <a class="btn btn-outline" target="_blank" rel="noopener" href="https://yandex.ru/maps/?text=Таганрог%20Мариупольское%20шоссе%2039">Построить маршрут ↗</a>
 </div>
 </div>
-</div></section>
+</div>
+</section>
+
 </main>
 
-<footer><div class="container footer-inner">
+<footer>
+<div class="container footer-inner">
 <a class="logo" href="index.html">TONIR <span>TAG</span></a>
 <p>Демонстрационный сайт · Таганрог</p>
 <p>TONIR TAG © 2026</p>
-</div></footer>
-</body></html>
+</div>
+</footer>
+
+</body>
+</html>
