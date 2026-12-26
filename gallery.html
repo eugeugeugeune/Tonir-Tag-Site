@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Галерея работ — TONIR TAG</title>
+<meta name="description" content="Демонстрационная галерея автомобильного детейлинга TONIR TAG в Таганроге.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<div class="container nav">
+<a class="logo" href="index.html">TONIR <span>TAG</span></a>
+<nav class="nav-links">
+<a href="index.html">Главная</a>
+<a href="services.html">Услуги</a>
+<a class="active" href="gallery.html">Галерея</a>
+<a href="about.html">О студии</a>
+<a href="contacts.html">Контакты</a>
+</nav>
+<a class="phone" href="tel:+79289880093">+7 928 988-00-93</a>
+</div>
+</header>
+
+<div class="page-hero">
+<div class="container">
+<div class="section-label">TONIR TAG / PORTFOLIO</div>
+<h1>ГАЛЕРЕЯ <span>РАБОТ</span></h1>
+<p>Автомобильная эстетика, внимание к деталям и безупречный внешний вид.</p>
+</div>
+</div>
+
+<section>
+<div class="container">
+<div class="filters">
+<button class="filter active" data-filter="all">Все работы</button>
+<button class="filter" data-filter="polish">Полировка</button>
+<button class="filter" data-filter="ceramic">Керамика</button>
+<button class="filter" data-filter="interior">Интерьер</button>
+<button class="filter" data-filter="film">Плёнка</button>
+</div>
+
+<div class="gallery" id="gallery">
+<button class="gallery-item" data-category="polish"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=85" alt="Автомобиль, демонстрация полировки"></button>
+<button class="gallery-item" data-category="ceramic"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=85" alt="Автомобиль, демонстрация керамики"></button>
+<button class="gallery-item" data-category="film"><img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1000&q=85" alt="Автомобиль, демонстрация плёнки"></button>
+<button class="gallery-item" data-category="interior"><img src="https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=1000&q=85" alt="Автомобильный интерьер"></button>
+<button class="gallery-item" data-category="polish"><img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1000&q=85" alt="Автомобиль, демонстрация ухода"></button>
+<button class="gallery-item" data-category="ceramic"><img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1000&q=85" alt="Автомобиль, демонстрация защитного покрытия"></button>
+<button class="gallery-item" data-category="film"><img src="https://images.unsplash.com/photo-1613214150384-6f7a9a7a5a36?auto=format&fit=crop&w=1000&q=85" alt="Автомобиль, демонстрация защитной плёнки"></button>
+<button class="gallery-item" data-category="interior"><img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1000&q=85" alt="Салон автомобиля"></button>
+<button class="gallery-item" data-category="polish"><img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=1000&q=85" alt="Автомобиль"></button>
+</div>
+
+<p class="note">Фотографии демонстрационные. Они не являются подтверждением выполненных работ студии TONIR TAG.</p>
+</div>
+</section>
+
+<div class="lightbox" id="lightbox">
+<button class="close" id="close" aria-label="Закрыть">×</button>
+<button class="prev" id="prev" aria-label="Предыдущее">‹</button>
+<img id="lightbox-img" src="" alt="Увеличенная фотография">
+<button class="next" id="next" aria-label="Следующее">›</button>
+</div>
+
+<footer><div class="container footer-inner">
+<a class="logo" href="index.html">TONIR <span>TAG</span></a>
+<p>Демонстрационный сайт · Таганрог</p>
+</div></footer>
+
+<script>
+const buttons = [...document.querySelectorAll('.gallery-item')];
+const filters = document.querySelectorAll('.filter');
+const lightbox = document.getElementById('lightbox');
+const bigImage = document.getElementById('lightbox-img');
+let visible = buttons;
+let current = 0;
+
+filters.forEach(button => {
+ button.addEventListener('click', () => {
+  filters.forEach(item => item.classList.remove('active'));
+  button.classList.add('active');
+  const filter = button.dataset.filter;
+  buttons.forEach(item => {
+   item.style.display = filter === 'all' || item.dataset.category === filter ? '' : 'none';
+  });
+  visible = buttons.filter(item => item.style.display !== 'none');
+ });
+});
+
+function showImage(index) {
+ current = (index + visible.length) % visible.length;
+ bigImage.src = visible[current].querySelector('img').src;
+ lightbox.classList.add('open');
+}
+buttons.forEach(item => item.addEventListener('click', () => {
+ visible = buttons.filter(button => button.style.display !== 'none');
+ showImage(visible.indexOf(item));
+}));
+document.getElementById('close').onclick = () => lightbox.classList.remove('open');
+document.getElementById('prev').onclick = () => showImage(current - 1);
+document.getElementById('next').onclick = () => showImage(current + 1);
+lightbox.addEventListener('click', e => {
+ if (e.target === lightbox) lightbox.classList.remove('open');
+});
+document.addEventListener('keydown', e => {
+ if (e.key === 'Escape') lightbox.classList.remove('open');
+ if (e.key === 'ArrowLeft' && lightbox.classList.contains('open')) showImage(current - 1);
+ if (e.key === 'ArrowRight' && lightbox.classList.contains('open')) showImage(current + 1);
+});
+</script>
+</body>
+</html>
