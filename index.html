@@ -1,0 +1,718 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#11110f">
+
+<title>TONIR TAG — Детейлинг-студия в Таганроге</title>
+<meta name="description" content="TONIR TAG — профессиональный детейлинг в Таганроге. Полировка кузова, керамика, химчистка салона, оклейка защитной плёнкой. Запись по телефону.">
+<meta name="keywords" content="детейлинг Таганрог, полировка авто, керамика авто, химчистка салона, оклейка пленкой">
+<link rel="canonical" href="https://eugeugeugeune.github.io/Tonir-Tag-Site/">
+
+<meta property="og:title" content="TONIR TAG — Premium Detailing">
+<meta property="og:description" content="Безупречный вид. Без компромиссов. Профессиональный уход за автомобилем в Таганроге.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #11110f;
+  --panel: #191916;
+  --panel2: #20201c;
+  --text: #f1efe8;
+  --muted: #a19f96;
+  --gold: #c6a878;
+  --line: rgba(255,255,255,.12);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Manrope', sans-serif;
+  line-height: 1.6;
+}
+
+a { color: inherit; text-decoration: none; }
+
+button { font: inherit; }
+
+.container {
+  width: min(1180px, calc(100% - 48px));
+  margin: auto;
+}
+
+header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  border-bottom: 1px solid rgba(255,255,255,.13);
+}
+
+.nav {
+  min-height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.logo span { color: var(--gold); }
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  color: #d0cec6;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+.phone {
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.hero {
+  min-height: 760px;
+  height: 100vh;
+  max-height: 950px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  background:
+    linear-gradient(90deg, rgba(10,10,9,.94) 0%, rgba(10,10,9,.68) 48%, rgba(10,10,9,.18) 100%),
+    linear-gradient(0deg, var(--bg), transparent 35%),
+    url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2000&q=85') center/cover;
+}
+
+.hero-content {
+  padding-top: 85px;
+  max-width: 760px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 7vw, 88px);
+  line-height: 1.08;
+  font-weight: 500;
+  letter-spacing: -2px;
+}
+
+h1 span { color: var(--gold); }
+
+.hero-text {
+  color: #c0beb6;
+  max-width: 520px;
+  margin: 27px 0 35px;
+  font-size: 15px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 0 27px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: .25s;
+  cursor: pointer;
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: #171611;
+}
+
+.btn-gold:hover {
+  background: #e0c397;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  border: 1px solid rgba(255,255,255,.4);
+}
+
+.btn-outline:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.hero-bottom {
+  position: absolute;
+  bottom: 45px;
+  left: 0;
+  width: 100%;
+}
+
+.qualities {
+  display: flex;
+  gap: 50px;
+  color: #d6d3ca;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.qualities span { color: var(--gold); margin-right: 9px; }
+
+section { padding: 110px 0; }
+
+.section-label {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 1.15;
+}
+
+.section-description {
+  color: var(--muted);
+  max-width: 580px;
+  margin-top: 18px;
+  font-size: 14px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 48px;
+}
+
+.service {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  transition: .3s;
+}
+
+.service:hover {
+  transform: translateY(-5px);
+  border-color: rgba(198,168,120,.55);
+}
+
+.service img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  display: block;
+  filter: saturate(.72);
+}
+
+.service-content { padding: 25px; }
+
+.service-number {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.service h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  font-weight: 500;
+  margin: 10px 0;
+}
+
+.service p {
+  color: var(--muted);
+  font-size: 13px;
+  min-height: 44px;
+}
+
+.price {
+  color: var(--gold);
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 20px;
+}
+
+.price small {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.approach {
+  background: #191916;
+}
+
+.approach-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.approach-image {
+  min-height: 520px;
+  background:
+    linear-gradient(0deg, rgba(0,0,0,.2), transparent),
+    url('https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1100&q=85') center/cover;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 40px;
+}
+
+.feature {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+
+.feature strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.feature p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 240px;
+  gap: 12px;
+  margin-top: 45px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(.75);
+  transition: .4s;
+}
+
+.gallery-grid img:hover {
+  filter: saturate(1);
+  transform: scale(1.015);
+}
+
+.gallery-grid .wide { grid-column: span 2; }
+
+.disclaimer {
+  color: #85837b;
+  font-size: 11px;
+  margin-top: 16px;
+}
+
+.contact {
+  background: #191916;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  margin-top: 45px;
+}
+
+.contact-info {
+  display: grid;
+  gap: 25px;
+}
+
+.contact-item {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 20px;
+}
+
+.contact-item small {
+  color: var(--gold);
+  letter-spacing: 2px;
+  font-size: 10px;
+}
+
+.contact-item p {
+  font-size: 17px;
+  margin-top: 7px;
+}
+
+.contact-item a:hover { color: var(--gold); }
+
+.map {
+  min-height: 360px;
+  background: #24241f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+  border: 1px solid var(--line);
+}
+
+.map p {
+  color: var(--muted);
+  margin: 12px 0 22px;
+  font-size: 13px;
+}
+
+footer {
+  padding: 35px 0;
+  border-top: 1px solid var(--line);
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+footer p {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.mobile-cta { display: none; }
+
+@media (max-width: 800px) {
+  .nav { min-height: 72px; }
+  .nav-links { display: none; }
+  .phone { font-size: 12px; }
+  .hero { min-height: 720px; }
+  .hero-content { padding-top: 60px; }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .approach-grid { grid-template-columns: 1fr; gap: 35px; }
+  .approach-image { min-height: 380px; }
+  .contact-grid { grid-template-columns: 1fr; gap: 35px; }
+}
+
+@media (max-width: 540px) {
+  .container { width: calc(100% - 34px); }
+  .logo { font-size: 19px; }
+  .phone { font-size: 11px; }
+  .hero { min-height: 720px; }
+  h1 { font-size: 53px; }
+  .hero-text { font-size: 13px; }
+  .qualities { gap: 17px; font-size: 9px; }
+  section { padding: 78px 0; }
+  .services-grid { grid-template-columns: 1fr; }
+  .service img { height: 220px; }
+  .features { gap: 20px 14px; }
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 160px;
+  }
+  .gallery-grid .wide { grid-column: span 2; }
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+  .mobile-cta {
+    display: block;
+    position: fixed;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    z-index: 20;
+    text-align: center;
+    box-shadow: 0 5px 25px #000;
+  }
+  body { padding-bottom: 75px; }
+}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AutoRepair",
+  "name": "TONIR TAG",
+  "description": "Демонстрационная страница детейлинг-студии в Таганроге",
+  "telephone": "+79289880093",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Мариупольское шоссе, 39",
+    "addressLocality": "Таганрог",
+    "addressCountry": "RU"
+  }
+}
+</script>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#home">TONIR <span>TAG</span></a>
+
+    <nav class="nav-links">
+      <a href="#services">Услуги</a>
+      <a href="#approach">О нас</a>
+      <a href="#gallery">Галерея</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+
+    <a class="phone" href="tel:+79289880093">+7 928 988-00-93</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container hero-content">
+    <div class="eyebrow">Таганрог · Premium detailing studio</div>
+
+    <h1>БЕЗУПРЕЧНЫЙ<br><span>ВИД.</span><br>БЕЗ КОМПРОМИССОВ.</h1>
+
+    <p class="hero-text">
+      Профессиональный уход за автомобилем.
+      Восстанавливаем блеск, защищаем кузов
+      и подчёркиваем характер каждой машины.
+    </p>
+
+    <div class="buttons">
+      <a class="btn btn-gold" href="https://t.me/TonirTag_Bot">
+        Записаться на услугу ↗
+      </a>
+      <a class="btn btn-outline" href="#services">Наши услуги</a>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <div class="container qualities">
+      <div><span>01</span> КАЧЕСТВО</div>
+      <div><span>02</span> ТОЧНОСТЬ</div>
+      <div><span>03</span> ЗАЩИТА</div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <div class="section-label">Наши возможности / 01</div>
+    <h2 class="section-title">УХОД, КОТОРЫЙ ВИДНО</h2>
+    <p class="section-description">
+      Подберём решение под состояние автомобиля,
+      ваши задачи и желаемый результат.
+    </p>
+
+    <div class="services-grid">
+
+      <article class="service">
+        <img src="https://images.unsplash.com/photo-1632823471565-1ecdf5c7e9e9?auto=format&fit=crop&w=900&q=80" alt="Полировка автомобиля">
+        <div class="service-content">
+          <div class="service-number">01 / PAINT CORRECTION</div>
+          <h3>Полировка кузова</h3>
+          <p>Глубина цвета и зеркальный блеск.</p>
+          <div class="price">от 12 000 ₽</div>
+        </div>
+      </article>
+
+      <article class="service">
+        <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=900&q=80" alt="Защитное покрытие">
+        <div class="service-content">
+          <div class="service-number">02 / CERAMIC</div>
+          <h3>Керамика</h3>
+          <p>Защита кузова и гидрофобный эффект.</p>
+          <div class="price">от 15 000 ₽</div>
+        </div>
+      </article>
+
+      <article class="service">
+        <img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=900&q=80" alt="Уход за салоном">
+        <div class="service-content">
+          <div class="service-number">03 / INTERIOR</div>
+          <h3>Химчистка</h3>
+          <p>Деликатная очистка интерьера.</p>
+          <div class="price">от 7 000 ₽</div>
+        </div>
+      </article>
+
+      <article class="service">
+        <img src="https://images.unsplash.com/photo-1613214150384-6f7a9a7a5a36?auto=format&fit=crop&w=900&q=80" alt="Защитная пленка">
+        <div class="service-content">
+          <div class="service-number">04 / PROTECTION FILM</div>
+          <h3>Оклейка плёнкой</h3>
+          <p>Защита лакокрасочного покрытия и стиль.</p>
+          <div class="price">от 5 000 ₽</div>
+        </div>
+      </article>
+
+      <article class="service">
+        <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80" alt="Комплексный детейлинг">
+        <div class="service-content">
+          <div class="service-number">05 / FULL DETAILING</div>
+          <h3>Комплексный детейлинг</h3>
+          <p>Комплексный уход с вниманием к деталям.</p>
+          <div class="price">от 10 000 ₽</div>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="disclaimer">
+      Стоимость предварительная. Итоговая цена зависит от автомобиля и объёма работ.
+    </p>
+  </div>
+</section>
+
+<section class="approach" id="approach">
+  <div class="container approach-grid">
+    <div class="approach-image"></div>
+
+    <div>
+      <div class="section-label">TONIR TAG / Наш подход</div>
+      <h2 class="section-title">ДЕТАЛИ СОЗДАЮТ ВПЕЧАТЛЕНИЕ</h2>
+
+      <p class="section-description">
+        Детейлинг — это не просто чистый автомобиль.
+        Это внимание к каждой поверхности, аккуратность
+        в работе и результат, который хочется рассматривать.
+      </p>
+
+      <div class="features">
+        <div class="feature">
+          <strong>Тщательная работа</strong>
+          <p>Внимание к мелочам и состоянию автомобиля.</p>
+        </div>
+        <div class="feature">
+          <strong>Индивидуальный подход</strong>
+          <p>Подбор услуги под конкретную задачу.</p>
+        </div>
+        <div class="feature">
+          <strong>Защита автомобиля</strong>
+          <p>Решения для сохранения внешнего вида.</p>
+        </div>
+        <div class="feature">
+          <strong>Консультация</strong>
+          <p>Поможем определиться с подходящей услугой.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="container">
+    <div class="section-label">Visual experience / 02</div>
+    <h2 class="section-title">МИР ДЕТЕЙЛИНГА</h2>
+    <p class="section-description">
+      Примеры автомобильной эстетики.
+      Здесь можно разместить реальные фотографии работ студии.
+    </p>
+
+    <div class="gallery-grid">
+      <img class="wide" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=85" alt="Спортивный автомобиль">
+      <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=85" alt="Автомобиль">
+      <img src="https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=800&q=85" alt="Детейлинг">
+      <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=85" alt="Автомобильный интерьер">
+      <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=85" alt="Автомобиль">
+    </div>
+
+    <p class="disclaimer">
+      Изображения демонстрационные, не являются подтверждением выполненных работ TONIR TAG.
+    </p>
+  </div>
+</section>
+
+<section class="contact" id="contacts">
+  <div class="container">
+    <div class="section-label">Find us / 03</div>
+    <h2 class="section-title">МЫ ЖДЁМ ВАС</h2>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <small>СТУДИЯ</small>
+          <p>TONIR TAG · Таганрог</p>
+        </div>
+
+        <div class="contact-item">
+          <small>АДРЕС</small>
+          <p>Мариупольское шоссе, 39</p>
+        </div>
+
+        <div class="contact-item">
+          <small>ТЕЛЕФОН</small>
+          <p><a href="tel:+79289880093">+7 928 988-00-93</a></p>
+        </div>
+
+        <div class="contact-item">
+          <small>ФОРМАТ РАБОТЫ</small>
+          <p>По предварительной записи</p>
+        </div>
+
+        <div class="buttons">
+          <a class="btn btn-gold" href="https://t.me/TonirTag_Bot">Записаться ↗</a>
+          <a class="btn btn-outline" href="https://yandex.ru/maps/?text=Таганрог%20Мариупольское%20шоссе%2039" target="_blank" rel="noopener">Построить маршрут</a>
+        </div>
+      </div>
+
+      <div class="map">
+        <div>
+          <div class="section-label">TAGANROG · RUSSIA</div>
+          <h2 class="section-title">TONIR TAG</h2>
+          <p>Мариупольское шоссе, 39</p>
+          <a class="btn btn-outline" href="https://yandex.ru/maps/?text=Таганрог%20Мариупольское%20шоссе%2039" target="_blank" rel="noopener">Открыть карту ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <a class="logo" href="#home">TONIR <span>TAG</span></a>
+    <p>TONIR TAG · PREMIUM DETAILING · ТАГАНРОГ</p>
+    <p>Демонстрационный сайт</p>
+  </div>
+</footer>
+
+<a class="btn btn-gold mobile-cta" href="https://t.me/TonirTag_Bot">
+  Записаться на услугу ↗
+</a>
+
+</body>
+</html>
