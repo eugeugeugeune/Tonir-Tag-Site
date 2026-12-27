@@ -5,101 +5,552 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111210">
-<meta name="description" content="Каталог услуг и цены TONIR TAG — детейлинг, тонировка, полировка и защита автомобиля в Таганроге.">
+<meta name="description" content="Услуги и цены TONIR TAG в Таганроге: тонировка, оклейка плёнкой, керамика, полировка и химчистка.">
 <title>Услуги и цены — TONIR TAG</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
 
 <style>
-.catalog-intro {
-  padding: 75px 0 55px;
-  background: linear-gradient(120deg,#292a25,#111210);
+:root {
+  --bg: #111210;
+  --section: #191a17;
+  --card: #22231f;
+  --card-hover: #292a25;
+  --text: #d5d5ce;
+  --muted: #a4a59d;
+  --gold: #c9a66b;
+  --gold-hover: #dfbd83;
+  --line: #41423b;
 }
-.catalog-intro h1 {
-  max-width: 800px;
-  font-size: clamp(34px,5vw,58px);
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-.catalog-intro .lead {
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Manrope', Arial, sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+/* HEADER */
+
+.site-header {
+  background: #151612;
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.logo {
+  color: var(--gold);
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.logo span {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 4px;
+  font-weight: 600;
+  margin-top: -3px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.nav a {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  transition: color .2s;
+}
+
+.nav a:hover,
+.nav a.active {
+  color: var(--gold);
+}
+
+.header-phone {
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* INTRO */
+
+.hero {
+  padding: 75px 0 65px;
+  background:
+    radial-gradient(ellipse at 85% 20%, rgba(201,166,107,.13), transparent 42%),
+    linear-gradient(120deg, #292a25, #111210 70%);
+  border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 17px;
+}
+
+.hero h1 {
+  max-width: 850px;
+  color: #deded7;
+  font-size: clamp(35px, 5vw, 58px);
+  line-height: 1.13;
+  letter-spacing: -1.5px;
+  margin-bottom: 22px;
+}
+
+.hero p {
   max-width: 650px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
 }
-.catalog-section {
-  padding: 55px 0 85px;
+
+.hero-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 27px;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
 }
-.catalog-heading {
-  margin-bottom: 30px;
+
+.hero-note::before {
+  content: "";
+  width: 25px;
+  height: 1px;
+  background: var(--gold);
 }
-.catalog-heading h2 {
-  margin-bottom: 10px;
+
+/* CATALOG */
+
+.catalog {
+  padding: 65px 0 90px;
 }
+
+.section-heading {
+  margin-bottom: 32px;
+}
+
+.section-heading h2 {
+  color: #d5d5ce;
+  font-size: clamp(25px, 3vw, 34px);
+  margin-bottom: 8px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
 .catalog-grid {
   display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 23px;
 }
-.catalog-card {
-  background: #22231f;
-  border: 1px solid #41423b;
-  border-radius: 5px;
-  overflow: hidden;
+
+.service-card {
   display: flex;
   flex-direction: column;
-  transition: .25s ease;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  transition: transform .25s, border-color .25s, background .25s;
 }
-.catalog-card:hover {
-  border-color: #c9a66b;
+
+.service-card:hover {
   transform: translateY(-4px);
+  border-color: var(--gold);
+  background: var(--card-hover);
 }
-.catalog-image {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
+
+.service-image-wrap {
+  position: relative;
+  overflow: hidden;
   background: #30312c;
+  aspect-ratio: 16 / 10;
 }
-.catalog-body {
-  padding: 22px;
+
+.service-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s;
+}
+
+.service-card:hover .service-image {
+  transform: scale(1.04);
+}
+
+.service-body {
   display: flex;
   flex-direction: column;
   flex: 1;
+  padding: 22px;
 }
-.catalog-category {
-  color: #c9a66b;
+
+.service-category {
+  color: var(--gold);
   font-size: 10px;
   font-weight: 800;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.7px;
   text-transform: uppercase;
   margin-bottom: 10px;
 }
-.catalog-card h3 {
-  color: #d5d5ce;
+
+.service-body h3 {
+  color: #deded7;
   font-size: 18px;
   line-height: 1.4;
   margin-bottom: 12px;
 }
-.catalog-description {
-  color: #a4a59d;
+
+.service-description {
+  color: var(--muted);
   font-size: 13px;
-  line-height: 1.7;
-  margin-bottom: 20px;
+  line-height: 1.75;
+  margin-bottom: 22px;
 }
-.catalog-bottom {
+
+.service-bottom {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   margin-top: auto;
-  padding-top: 15px;
-  border-top: 1px solid #41423b;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
 }
-.catalog-price {
-  color: #c9a66b;
-  font-size: 20px;
+
+.service-price {
+  color: var(--gold);
+  font-size: 19px;
   font-weight: 800;
   white-space: nowrap;
 }
-.catalog-bottom .btn {
-  padding: 10px 14px;
+
+.service-price small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.details-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 42px;
-  font-size: 11
+  padding: 10px 15px;
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--gold);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  transition: .2s;
+  white-space: nowrap;
+}
+
+.details-button:hover {
+  background: var(--gold);
+  color: #171812;
+}
+
+/* CTA */
+
+.booking-section {
+  padding: 65px 0;
+  background: var(--section);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.booking-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.booking-panel h2 {
+  color: #deded7;
+  font-size: clamp(24px, 3vw, 34px);
+  margin-bottom: 10px;
+}
+
+.booking-panel p {
+  color: var(--muted);
+  font-size: 13px;
+  max-width: 600px;
+}
+
+.booking-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.action-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 48px;
+  padding: 13px 22px;
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+  background: var(--gold);
+  color: #171812;
+  font-size: 12px;
+  font-weight: 800;
+  transition: .2s;
+  white-space: nowrap;
+}
+
+.action-button:hover {
+  background: var(--gold-hover);
+  border-color: var(--gold-hover);
+}
+
+.action-button.secondary {
+  background: transparent;
+  color: var(--gold);
+}
+
+.action-button.secondary:hover {
+  background: var(--gold);
+  color: #171812;
+}
+
+/* FOOTER */
+
+.site-footer {
+  padding: 28px 0;
+  background: #111210;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.footer-copy {
+  color: #85867e;
+  font-size: 11px;
+}
+
+.footer-phone {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nav {
+    gap: 15px;
+  }
+
+  .header-phone {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    width: min(100% - 28px, 1180px);
+  }
+
+  .header-inner {
+    min-height: auto;
+    padding: 17px 0;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  .nav {
+    width: 100%;
+    gap: 17px;
+    flex-wrap: wrap;
+  }
+
+  .nav a {
+    font-size: 11px;
+  }
+
+  .hero {
+    padding: 55px 0 48px;
+  }
+
+  .hero h1 {
+    font-size: 37px;
+  }
+
+  .hero p {
+    font-size: 13px;
+  }
+
+  .catalog {
+    padding: 45px 0 60px;
+  }
+
+  .catalog-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .service-body {
+    padding: 19px;
+  }
+
+  .service-body h3 {
+    font-size: 17px;
+  }
+
+  .service-description {
+    font-size: 12px;
+  }
+
+  .booking-panel {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .booking-actions {
+    width: 100%;
+  }
+
+  .booking-actions a {
+    flex: 1;
+  }
+
+  .footer-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html">
+      TONIR TAG
+      <span>DETAILING STUDIO</span>
+    </a>
+
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="services.html" class="active">Услуги и цены</a>
+      <a href="gallery.html">Галерея</a>
+      <a href="contacts.html">Контакты</a>
+    </nav>
+
+    <a class="header-phone" href="tel:+79289880093">+7 928 988-00-93</a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow">TONIR TAG · TAGANROG</div>
+    <h1>Услуги и цены</h1>
+    <p>
+      Комплексный уход за автомобилем: тонировка, защитные плёнки,
+      полировка, керамика и химчистка. Подберём решение под ваш автомобиль
+      и задачи.
+    </p>
+    <div class="hero-note">Качество, внимание к деталям и профессиональный подход</div>
+  </div>
+</section>
+
+<section class="catalog">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Наши услуги</h2>
+      <p>Выберите интересующую услугу, чтобы посмотреть подробности и записаться.</p>
+    </div>
+
+    <div class="catalog-grid">
+
+      <article class="service-card">
+        <div class="service-image-wrap">
+          <img class="service-image" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=85" alt="Тонировка боковых стёкол автомобиля" loading="lazy">
+        </div>
+        <div class="service-body">
+          <div class="service-category">Тонировка</div>
+          <h3>Тонировка боковых стёкол</h3>
+          <p class="service-description">Аккуратная установка тонировочной плёнки. Комфорт в салоне, защита от солнца и стильный внешний вид.</p>
+          <div class="service-bottom">
+            <div class="service-price">от 4 000 ₽<small>Стоимость услуги</small></div>
+            <a class="details-button" href="service.html?type=tint_side_thermal">Подробнее</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <div class="service-image-wrap">
+          <img class="service-image" src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1000&q=85" alt="Лобовое стекло автомобиля" loading="lazy">
+        </div>
+        <div class="service-body">
+          <div class="service-category">Тонировка</div>
+          <h3>Тонировка лобового стекла</h3>
+          <p class="service-description">Работа с плёнкой для
