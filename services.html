@@ -1,11 +1,11 @@
-```html
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111210">
-<meta name="description" content="Услуги и цены TONIR TAG в Таганроге: тонировка, оклейка плёнкой, керамика, полировка и химчистка.">
+<meta name="theme-color" content="#111315">
+<meta name="description" content="Услуги и цены TONIR TAG в Таганроге: тонировка, защитные плёнки, полировка, керамика и химчистка.">
 <title>Услуги и цены — TONIR TAG</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,15 +14,15 @@
 
 <style>
 :root {
-  --bg: #111210;
-  --section: #191a17;
-  --card: #22231f;
-  --card-hover: #292a25;
-  --text: #d5d5ce;
-  --muted: #a4a59d;
-  --gold: #c9a66b;
-  --gold-hover: #dfbd83;
-  --line: #41423b;
+  --bg: #111315;
+  --surface: #1b1f22;
+  --card: #22282d;
+  --card-hover: #2b3339;
+  --text: #f4f6f7;
+  --muted: #c1c9ce;
+  --accent: #d7b77e;
+  --accent-hover: #ebcc94;
+  --border: #414b52;
 }
 
 * {
@@ -38,8 +38,8 @@ html {
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: 'Manrope', Arial, sans-serif;
-  line-height: 1.6;
+  font-family: "Manrope", Arial, sans-serif;
+  line-height: 1.65;
 }
 
 a {
@@ -55,8 +55,8 @@ a {
 /* HEADER */
 
 .site-header {
-  background: #151612;
-  border-bottom: 1px solid var(--line);
+  background: #191d20;
+  border-bottom: 1px solid var(--border);
 }
 
 .header-inner {
@@ -68,7 +68,7 @@ a {
 }
 
 .logo {
-  color: var(--gold);
+  color: var(--accent);
   font-size: 23px;
   font-weight: 800;
   letter-spacing: 2px;
@@ -80,18 +80,18 @@ a {
   color: var(--muted);
   font-size: 9px;
   letter-spacing: 4px;
-  font-weight: 600;
-  margin-top: -3px;
+  font-weight: 700;
 }
 
 .nav {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 25px;
 }
 
 .nav a {
-  color: var(--muted);
+  color: #d5dce0;
   font-size: 12px;
   font-weight: 700;
   transition: color .2s;
@@ -99,72 +99,72 @@ a {
 
 .nav a:hover,
 .nav a.active {
-  color: var(--gold);
+  color: var(--accent-hover);
 }
 
 .header-phone {
-  color: var(--gold);
+  color: var(--accent-hover);
   font-size: 13px;
   font-weight: 800;
   white-space: nowrap;
 }
 
-/* INTRO */
+/* HERO */
 
 .hero {
-  padding: 75px 0 65px;
+  padding: 82px 0 75px;
   background:
-    radial-gradient(ellipse at 85% 20%, rgba(201,166,107,.13), transparent 42%),
-    linear-gradient(120deg, #292a25, #111210 70%);
-  border-bottom: 1px solid var(--line);
+    radial-gradient(ellipse at 85% 20%, rgba(215,183,126,.13), transparent 42%),
+    linear-gradient(120deg, #252c31, #111315 75%);
+  border-bottom: 1px solid var(--border);
 }
 
 .eyebrow {
-  color: var(--gold);
+  color: var(--accent-hover);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 3px;
   text-transform: uppercase;
-  margin-bottom: 17px;
+  margin-bottom: 18px;
 }
 
 .hero h1 {
   max-width: 850px;
-  color: #deded7;
-  font-size: clamp(35px, 5vw, 58px);
+  color: #fff;
+  font-size: clamp(36px, 5vw, 60px);
   line-height: 1.13;
   letter-spacing: -1.5px;
   margin-bottom: 22px;
 }
 
 .hero p {
-  max-width: 650px;
-  color: var(--muted);
+  max-width: 680px;
+  color: #d0d7db;
   font-size: 15px;
-  line-height: 1.8;
+  line-height: 1.85;
 }
 
 .hero-note {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 27px;
-  color: var(--gold);
+  gap: 12px;
+  margin-top: 28px;
+  color: var(--accent-hover);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .hero-note::before {
   content: "";
-  width: 25px;
-  height: 1px;
-  background: var(--gold);
+  width: 28px;
+  height: 2px;
+  background: var(--accent);
 }
 
 /* CATALOG */
 
 .catalog {
-  padding: 65px 0 90px;
+  padding: 70px 0 90px;
 }
 
 .section-heading {
@@ -172,20 +172,46 @@ a {
 }
 
 .section-heading h2 {
-  color: #d5d5ce;
-  font-size: clamp(25px, 3vw, 34px);
-  margin-bottom: 8px;
+  color: #fff;
+  font-size: clamp(26px, 3vw, 36px);
+  margin-bottom: 9px;
 }
 
 .section-heading p {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
+}
+
+.category-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 48px 0 22px;
+}
+
+.category-heading:first-of-type {
+  margin-top: 0;
+}
+
+.category-heading h3 {
+  color: var(--accent-hover);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.category-heading::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--border);
 }
 
 .catalog-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 23px;
+  gap: 22px;
 }
 
 .service-card {
@@ -194,21 +220,20 @@ a {
   min-width: 0;
   overflow: hidden;
   background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 6px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
   transition: transform .25s, border-color .25s, background .25s;
 }
 
 .service-card:hover {
   transform: translateY(-4px);
-  border-color: var(--gold);
+  border-color: var(--accent);
   background: var(--card-hover);
 }
 
 .service-image-wrap {
-  position: relative;
   overflow: hidden;
-  background: #30312c;
+  background: #30383e;
   aspect-ratio: 16 / 10;
 }
 
@@ -228,11 +253,11 @@ a {
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: 22px;
+  padding: 23px;
 }
 
 .service-category {
-  color: var(--gold);
+  color: var(--accent-hover);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 1.7px;
@@ -241,14 +266,14 @@ a {
 }
 
 .service-body h3 {
-  color: #deded7;
+  color: #fff;
   font-size: 18px;
   line-height: 1.4;
   margin-bottom: 12px;
 }
 
 .service-description {
-  color: var(--muted);
+  color: #d0d7db;
   font-size: 13px;
   line-height: 1.75;
   margin-bottom: 22px;
@@ -258,14 +283,15 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 12px;
   margin-top: auto;
   padding-top: 16px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--border);
 }
 
 .service-price {
-  color: var(--gold);
+  color: var(--accent-hover);
   font-size: 19px;
   font-weight: 800;
   white-space: nowrap;
@@ -273,7 +299,7 @@ a {
 
 .service-price small {
   display: block;
-  color: var(--muted);
+  color: #c1c9ce;
   font-size: 10px;
   font-weight: 500;
 }
@@ -282,12 +308,12 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 42px;
-  padding: 10px 15px;
-  border: 1px solid var(--gold);
-  border-radius: 3px;
-  background: transparent;
-  color: var(--gold);
+  min-height: 43px;
+  padding: 10px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+  background: var(--accent);
+  color: #17191b;
   font-family: inherit;
   font-size: 11px;
   font-weight: 800;
@@ -296,17 +322,17 @@ a {
 }
 
 .details-button:hover {
-  background: var(--gold);
-  color: #171812;
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 
-/* CTA */
+/* BOOKING */
 
 .booking-section {
   padding: 65px 0;
-  background: var(--section);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 
 .booking-panel {
@@ -317,14 +343,14 @@ a {
 }
 
 .booking-panel h2 {
-  color: #deded7;
+  color: #fff;
   font-size: clamp(24px, 3vw, 34px);
   margin-bottom: 10px;
 }
 
 .booking-panel p {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
   max-width: 600px;
 }
 
@@ -338,12 +364,12 @@ a {
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  min-height: 48px;
+  min-height: 49px;
   padding: 13px 22px;
-  border: 1px solid var(--gold);
-  border-radius: 3px;
-  background: var(--gold);
-  color: #171812;
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+  background: var(--accent);
+  color: #17191b;
   font-size: 12px;
   font-weight: 800;
   transition: .2s;
@@ -351,25 +377,26 @@ a {
 }
 
 .action-button:hover {
-  background: var(--gold-hover);
-  border-color: var(--gold-hover);
+  background: var(--accent-hover);
 }
 
 .action-button.secondary {
   background: transparent;
-  color: var(--gold);
+  color: #f4f6f7;
+  border-color: #69757d;
 }
 
 .action-button.secondary:hover {
-  background: var(--gold);
-  color: #171812;
+  background: #303940;
+  border-color: var(--accent);
+  color: var(--accent-hover);
 }
 
 /* FOOTER */
 
 .site-footer {
-  padding: 28px 0;
-  background: #111210;
+  padding: 30px 0;
+  background: #15191c;
 }
 
 .footer-inner {
@@ -380,13 +407,13 @@ a {
 }
 
 .footer-copy {
-  color: #85867e;
+  color: #c1c9ce;
   font-size: 11px;
 }
 
 .footer-phone {
-  color: var(--gold);
-  font-size: 12px;
+  color: var(--accent-hover);
+  font-size: 13px;
   font-weight: 800;
 }
 
@@ -408,7 +435,7 @@ a {
 
 @media (max-width: 600px) {
   .container {
-    width: min(100% - 28px, 1180px);
+    width: calc(100% - 28px);
   }
 
   .header-inner {
@@ -425,8 +452,7 @@ a {
 
   .nav {
     width: 100%;
-    gap: 17px;
-    flex-wrap: wrap;
+    gap: 15px;
   }
 
   .nav a {
@@ -449,6 +475,10 @@ a {
     padding: 45px 0 60px;
   }
 
+  .category-heading {
+    margin-top: 38px;
+  }
+
   .catalog-grid {
     grid-template-columns: 1fr;
     gap: 17px;
@@ -463,7 +493,7 @@ a {
   }
 
   .service-description {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .booking-panel {
@@ -503,7 +533,9 @@ a {
       <a href="contacts.html">Контакты</a>
     </nav>
 
-    <a class="header-phone" href="tel:+79289880093">+7 928 988-00-93</a>
+    <a class="header-phone" href="tel:+79289880093">
+      +7 928 988-00-93
+    </a>
   </div>
 </header>
 
@@ -518,29 +550,44 @@ a {
       полировка, керамика и химчистка. Подберём решение под ваш автомобиль
       и задачи.
     </p>
-    <div class="hero-note">Качество, внимание к деталям и профессиональный подход</div>
+    <div class="hero-note">
+      Качество, внимание к деталям и профессиональный подход
+    </div>
   </div>
 </section>
 
 <section class="catalog">
   <div class="container">
+
     <div class="section-heading">
       <h2>Наши услуги</h2>
-      <p>Выберите интересующую услугу, чтобы посмотреть подробности и записаться.</p>
+      <p>Выберите услугу, чтобы посмотреть подробности и записаться.</p>
+    </div>
+
+    <!-- АТЕРМАЛЬНАЯ ТОНИРОВКА -->
+
+    <div class="category-heading">
+      <h3>Атермальная тонировка</h3>
     </div>
 
     <div class="catalog-grid">
 
       <article class="service-card">
         <div class="service-image-wrap">
-          <img class="service-image" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=85" alt="Тонировка боковых стёкол автомобиля" loading="lazy">
+          <img class="service-image"
+            src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=85"
+            alt="Атермальная тонировка боковых стёкол"
+            loading="lazy">
         </div>
         <div class="service-body">
-          <div class="service-category">Тонировка</div>
-          <h3>Тонировка боковых стёкол</h3>
-          <p class="service-description">Аккуратная установка тонировочной плёнки. Комфорт в салоне, защита от солнца и стильный внешний вид.</p>
+          <div class="service-category">Атермальная плёнка</div>
+          <h3>Атермальная тонировка боковых стёкол</h3>
+          <p class="service-description">
+            Защита от солнечного тепла и ультрафиолета.
+            Комфорт в салоне без потери эстетики автомобиля.
+          </p>
           <div class="service-bottom">
-            <div class="service-price">от 4 000 ₽<small>Стоимость услуги</small></div>
+            <div class="service-price">4 000 ₽<small>Стоимость услуги</small></div>
             <a class="details-button" href="service.html?type=tint_side_thermal">Подробнее</a>
           </div>
         </div>
@@ -548,9 +595,261 @@ a {
 
       <article class="service-card">
         <div class="service-image-wrap">
-          <img class="service-image" src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1000&q=85" alt="Лобовое стекло автомобиля" loading="lazy">
+          <img class="service-image"
+            src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1000&q=85"
+            alt="Атермальная плёнка на лобовом стекле"
+            loading="lazy">
+        </div>
+        <div class="service-body">
+          <div class="service-category">Атермальная плёнка</div>
+          <h3>Атермальная тонировка лобового стекла</h3>
+          <p class="service-description">
+            Атермальная плёнка помогает снизить нагрев салона
+            и защищает интерьер от солнечного воздействия.
+          </p>
+          <div class="service-bottom">
+            <div class="service-price">6 000 ₽<small>Стоимость услуги</small></div>
+            <a class="details-button" href="service.html?type=tint_windshield">Подробнее</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- ТОНИРОВКА -->
+
+    <div class="category-heading">
+      <h3>Тонировка стёкол</h3>
+    </div>
+
+    <div class="catalog-grid">
+
+      <article class="service-card">
+        <div class="service-image-wrap">
+          <img class="service-image"
+            src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=85"
+            alt="Тонировка задней полусферы"
+            loading="lazy">
         </div>
         <div class="service-body">
           <div class="service-category">Тонировка</div>
-          <h3>Тонировка лобового стекла</h3>
-          <p class="service-description">Работа с плёнкой для
+          <h3>Тонировка задней полусферы</h3>
+          <p class="service-description">
+            Тонирование задних стёкол автомобиля.
+            Приватность, защита от солнца и аккуратный внешний вид.
+          </p>
+          <div class="service-bottom">
+            <div class="service-price">8 000 ₽<small>Стоимость услуги</small></div>
+            <a class="details-button" href="service.html?type=tint_rear">Подробнее</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <div class="service-image-wrap">
+          <img class="service-image"
+            src="https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=1000&q=85"
+            alt="Тонировка боковых стёкол"
+            loading="lazy">
+        </div>
+        <div class="service-body">
+          <div class="service-category">Тонировка</div>
+          <h3>Тонировка двух боковых стёкол</h3>
+          <p class="service-description">
+            Профессиональная установка плёнки на боковые стёкла.
+            Аккуратная работа и эстетичный результат.
+          </p>
+          <div class="service-bottom">
+            <div class="service-price">4 000 ₽<small>Стоимость услуги</small></div>
+            <a class="details-button" href="service.html?type=tint_two_sides">Подробнее</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- ЗАЩИТНЫЕ ПЛЁНКИ -->
+
+    <div class="category-heading">
+      <h3>Бронирование и защита плёнкой</h3>
+    </div>
+
+    <div class="catalog-grid">
+
+      <article class="service-card">
+        <div class="service-image-wrap">
+          <img class="service-image"
+            src="https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=1000&q=85"
+            alt="Защитная плёнка на кузове автомобиля"
+            loading="lazy">
+        </div>
+        <div class="service-body">
+          <div class="service-category">Защитная плёнка</div>
+          <h3>Бронирование кузова</h3>
+          <p class="service-description">
+            Защита лакокрасочного покрытия от мелких царапин,
+            сколов и повседневных внешних воздействий.
+          </p>
+          <div class="service-bottom">
+            <div class="service-price">от 4 000 ₽<small>Стоимость услуги</small></div>
+            <a class="details-button" href="service.html?type=body_film">Подробнее</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <div class="service-image-wrap">
+          <img class="service-image"
+            src="https://images.unsplash.com/photo-1485291571150-772bcfc10da5?auto=format&fit=crop&w=1000&q=85"
+            alt="Защитная плёнка на лобовом стекле"
+            loading="lazy">
+        </div>
+        <div class="service-body">
+          <div class="service-category">PPF</div>
+          <h3>Бронирование лобового стекла PPF</h3>
+          <p class="service-description">
+            Защитная плёнка для лобового стекла.
+            Помогает снизить риск повреждений от дорожного мусора.
+          </p>
+          <div class="service-bottom">
+            <div class="service-price">18 000 ₽<small>Стоимость услуги</small></div>
+            <a class="details-button" href="service.html?type=windshield_ppf">Подробнее</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <div class="service-image-wrap">
+          <img class="service-image"
+            src="https://images.unsplash.com/photo-1613214150384-2f7f5a6a4c7a?auto=format&fit=crop&w=1000&q=85"
+            alt="Защитная плёнка на автомобильной оптике"
+            loading="lazy">
+        </div>
+        <div class="service-body">
+          <div class="service-category">Защита оптики</div>
+          <h3>Бронирование оптики (2 фары)</h3>
+          <p class="service-description">
+            Защитная плёнка для фар от пескоструя,
+            мелких царапин и дорожных загрязнений.
+          </p>
+          <div class="service-bottom">
+            <div class="service-price">4 000 ₽<small>Стоимость услуги</small></div>
+            <a class="details-button" href="service.html?type=headlight_film">Подробнее</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- ДЕТЕЙЛИНГ -->
+
+    <div class="category-heading">
+      <h3>Детейлинг и уход</h3>
+    </div>
+
+    <div class="catalog-grid">
+
+      <article class="service-card">
+        <div class="service-image-wrap">
+          <img class="service-image"
+            src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1000&q=85"
+            alt="Полировка и керамическое покрытие автомобиля"
+            loading="lazy">
+        </div>
+        <div class="service-body">
+          <div class="service-category">Детейлинг</div>
+          <h3>Полировка и керамика</h3>
+          <p class="service-description">
+            Восстановление блеска кузова и нанесение
+            керамического защитного покрытия.
+          </p>
+          <div class="service-bottom">
+            <div class="service-price">35 000 ₽<small>Стоимость услуги</small></div>
+            <a class="details-button" href="service.html?type=ceramic">Подробнее</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <div class="service-image-wrap">
+          <img class="service-image"
+            src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?auto=format&fit=crop&w=1000&q=85"
+            alt="Полировка кузова автомобиля"
+            loading="lazy">
+        </div>
+        <div class="service-body">
+          <div class="service-category">Детейлинг</div>
+          <h3>Полировка кузова</h3>
+          <p class="service-description">
+            Удаление мелких дефектов лакокрасочного покрытия,
+            возвращение глубины цвета и блеска.
+          </p>
+          <div class="service-bottom">
+            <div class="service-price">15 000 ₽<small>Стоимость услуги</small></div>
+            <a class="details-button" href="service.html?type=polishing">Подробнее</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <div class="service-image-wrap">
+          <img class="service-image"
+            src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1000&q=85"
+            alt="Химчистка салона автомобиля"
+            loading="lazy">
+        </div>
+        <div class="service-body">
+          <div class="service-category">Уход за салоном</div>
+          <h3>Химчистка салона автомобиля</h3>
+          <p class="service-description">
+            Глубокая очистка интерьера, сидений,
+            коврового покрытия и других элементов салона.
+          </p>
+          <div class="service-bottom">
+            <div class="service-price">12 000 ₽<small>Стоимость услуги</small></div>
+            <a class="details-button" href="service.html?type=cleaning">Подробнее</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+<section class="booking-section">
+  <div class="container booking-panel">
+    <div>
+      <h2>Запишитесь на услугу</h2>
+      <p>
+        Поможем подобрать подходящий вариант, ответим на вопросы
+        и согласуем удобное время.
+      </p>
+    </div>
+
+    <div class="booking-actions">
+      <a class="action-button" href="tel:+79289880093">
+        Позвонить
+      </a>
+      <a class="action-button secondary" href="contacts.html">
+        Контакты
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-copy">
+      © TONIR TAG — Детейлинг-студия, Таганрог
+    </div>
+    <a class="footer-phone" href="tel:+79289880093">
+      +7 928 988-00-93
+    </a>
+  </div>
+</footer>
+
+</body>
+</html>
