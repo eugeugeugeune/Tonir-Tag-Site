@@ -4,9 +4,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101113">
-<meta name="description" content="Подробное описание услуг TONIR TAG в Таганроге.">
+<meta name="theme-color" content="#111210">
+<meta name="description" content="Услуги детейлинга TONIR TAG в Таганроге.">
 <title>Услуги TONIR TAG</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -15,7 +16,7 @@
 <style>
 .service-intro {
   padding: 80px 0 55px;
-  background: linear-gradient(120deg,#292e34,#101113);
+  background: linear-gradient(120deg,#292a25,#111210);
 }
 .service-intro h1 {
   max-width: 850px;
@@ -70,6 +71,23 @@
   color: var(--gold);
   font-weight: 800;
 }
+.step {
+  display: flex;
+  gap: 18px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.step-number {
+  color: var(--gold);
+  font-size: 27px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.step p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 5px;
+}
 .service-note {
   font-size: 12px;
   color: var(--muted);
@@ -83,59 +101,75 @@
   margin-top: 20px;
 }
 
-/* МОДАЛЬНОЕ ОКНО ЗАПИСИ */
+/* ОКНО ЗАПИСИ */
 
 .booking-modal {
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: 9999;
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 18px;
-  background: rgba(0,0,0,.82);
+  padding: 15px;
+  background: rgba(0,0,0,.86);
   overflow-y: auto;
 }
 .booking-modal.open { display: flex; }
 
 .booking-box {
   width: 100%;
-  max-width: 540px;
+  max-width: 520px;
   max-height: 92vh;
   overflow-y: auto;
   position: relative;
-  padding: 32px;
-  background: #202328;
-  border: 1px solid #59616b;
-  border-radius: 8px;
-  box-shadow: 0 20px 70px rgba(0,0,0,.55);
+  padding: 30px;
+  background: #22231f;
+  border: 1px solid #55564e;
+  border-radius: 7px;
+  box-shadow: 0 20px 70px rgba(0,0,0,.6);
 }
 .booking-close {
   position: absolute;
   top: 12px;
-  right: 16px;
+  right: 14px;
   width: 38px;
   height: 38px;
-  border: 1px solid #59616b;
+  border: 1px solid #55564e;
   border-radius: 4px;
-  background: #292e34;
-  color: #e2e4e7;
+  background: #30312c;
+  color: #c9c9c2;
   font-size: 25px;
   cursor: pointer;
 }
 .booking-box h2 {
-  font-size: 27px;
+  font-size: 26px;
   margin: 0 40px 8px 0;
 }
 .booking-description {
-  color: #aeb4bb;
+  color: #a6a79f;
   font-size: 13px;
   margin-bottom: 22px;
+}
+.booking-service {
+  padding: 14px;
+  margin-bottom: 18px;
+  background: #191a17;
+  border: 1px solid #55564e;
+  border-radius: 4px;
+}
+.booking-service strong {
+  display: block;
+  color: var(--gold);
+  margin-bottom: 5px;
+}
+.booking-service span {
+  color: #c9c9c2;
+  font-size: 14px;
 }
 .booking-field { margin-bottom: 15px; }
 .booking-field label {
   display: block;
-  color: #dfe2e6;
+  color: #c9c9c2;
   font-size: 12px;
   font-weight: 700;
   margin-bottom: 7px;
@@ -146,9 +180,9 @@
   width: 100%;
   min-height: 46px;
   padding: 11px 13px;
-  color: #e2e4e7;
-  background: #292e34;
-  border: 1px solid #626c77;
+  color: #c9c9c2;
+  background: #30312c;
+  border: 1px solid #55564e;
   border-radius: 4px;
   font: inherit;
   font-size: 14px;
@@ -157,54 +191,41 @@
   min-height: 85px;
   resize: vertical;
 }
+.booking-field input::placeholder,
+.booking-field textarea::placeholder {
+  color: #999b93;
+}
 .booking-field input:focus,
 .booking-field select:focus,
 .booking-field textarea:focus {
-  outline: 1px solid #d6ad68;
-  border-color: #d6ad68;
+  outline: 1px solid var(--gold);
+  border-color: var(--gold);
 }
 .booking-field select option {
-  background: #292e34;
-  color: #e2e4e7;
-}
-.booking-service {
-  padding: 13px 15px;
-  margin-bottom: 17px;
-  background: #17191c;
-  border: 1px solid #59616b;
-  border-radius: 4px;
-}
-.booking-service strong {
-  display: block;
-  color: #d6ad68;
-  margin-bottom: 4px;
-}
-.booking-service span {
-  color: #e2e4e7;
-  font-size: 13px;
+  background: #22231f;
+  color: #c9c9c2;
 }
 .booking-submit {
   width: 100%;
   margin-top: 5px;
 }
+.booking-submit:disabled {
+  opacity: .6;
+  cursor: wait;
+}
 .booking-status {
   margin-top: 14px;
   font-size: 13px;
-  line-height: 1.5;
-  color: #d6ad68;
+  line-height: 1.6;
+  color: var(--gold);
 }
-.booking-status.error { color: #ff8585; }
-.booking-status.success { color: #91d6a0; }
+.booking-status.error { color: #ed8989; }
+.booking-status.success { color: #a6d6a5; }
 .booking-consent {
   margin-top: 12px;
-  color: #aeb4bb;
+  color: #999b93;
   font-size: 11px;
   line-height: 1.5;
-}
-.booking-loading {
-  color: #d6ad68;
-  font-size: 12px;
-  margin-top: 6px;
 }
 
 @media(max-width:750px) {
@@ -224,6 +245,7 @@
 </head>
 
 <body>
+
 <header>
   <div class="container nav">
     <a href="index.html" class="logo">TONIR <span>TAG</span></a>
@@ -239,6 +261,7 @@
 </header>
 
 <main>
+
 <section class="service-intro">
   <div class="container">
     <p class="eyebrow">TONIR TAG / НАШИ УСЛУГИ</p>
@@ -249,6 +272,7 @@
 
 <section>
   <div class="container service-content">
+
     <div>
       <div class="service-block">
         <p class="section-label">01 / ОПИСАНИЕ</p>
@@ -271,11 +295,4 @@
       <div class="service-block">
         <p class="section-label">04 / РЕЗУЛЬТАТ</p>
         <h2>Что вы получаете</h2>
-        <p id="service-result"></p>
-      </div>
-    </div>
-
-    <aside class="service-aside">
-      <p class="section-label">ЗАПИСЬ НА УСЛУГУ</p>
-      <h3 id="aside-title">Детейлинг</h3>
-      <p class="muted" style="margin-top:12px">Стоимость согласно прайс-ли
+        <p
