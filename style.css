@@ -1,520 +1,89 @@
-```css
-/* =========================================
-   TONIR TAG — GLOBAL STYLES
-   GRAPHITE / GOLD
-========================================= */
-
+/* TONIR TAG — единая графитовая тема */
 :root {
-  --bg: #111210;
-  --bg-section: #191a17;
-  --panel: #22231f;
-  --panel-hover: #2d2e28;
-
-  --text: #c9c9c2;
-  --muted: #a4a59d;
-
-  --gold: #c9a66b;
-  --gold-hover: #dfbd83;
-
-  --line: #41423b;
-  --button-dark: #30312c;
-
-  --radius: 5px;
-  --transition: .25s ease;
-}
-
-/* RESET */
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 90px;
-}
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: "Manrope", Arial, sans-serif;
-  font-size: 15px;
-  line-height: 1.65;
-  overflow-x: hidden;
-}
-
-body,
-button,
-input,
-textarea,
-select {
-  font-family: "Manrope", Arial, sans-serif;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-  transition: var(--transition);
-}
-
-button {
-  font: inherit;
-}
-
-img {
-  display: block;
-  max-width: 100%;
-}
-
-ul {
-  list-style-position: inside;
-}
-
-/* CONTAINER */
-
-.container {
-  width: min(1180px, calc(100% - 44px));
-  margin: 0 auto;
-}
-
-/* HEADER */
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  background: rgba(17,18,16,.96);
-  border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(12px);
-}
-
-.nav {
-  min-height: 78px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 25px;
-}
-
-.logo {
-  font-size: 23px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  color: var(--text);
-  white-space: nowrap;
-}
-
-.logo span {
-  color: var(--gold);
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 25px;
-}
-
-.nav-links a {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--muted);
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-  color: var(--gold);
-}
-
-.phone {
-  color: var(--gold);
-  font-weight: 700;
-  font-size: 14px;
-  white-space: nowrap;
-}
-
-.phone:hover {
-  color: var(--gold-hover);
-}
-
-/* BUTTONS */
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 13px 25px;
-  background: var(--gold);
-  color: #171711;
-  border: 1px solid var(--gold);
-  border-radius: var(--radius);
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: .3px;
-  text-align: center;
-  cursor: pointer;
-  transition: var(--transition);
-}
-
-.btn:hover {
-  background: var(--gold-hover);
-  border-color: var(--gold-hover);
-  transform: translateY(-2px);
-}
-
-.btn:active {
-  transform: translateY(0);
-}
-
-.btn-outline {
-  background: transparent;
-  color: var(--text);
-  border: 1px solid var(--line);
-}
-
-.btn-outline:hover {
-  background: var(--panel-hover);
-  color: var(--gold);
-  border-color: var(--gold);
-}
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
-select:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 3px;
-}
-
-/* SECTIONS */
-
-section {
-  padding: 85px 0;
-}
-
-section:nth-of-type(even) {
-  background: var(--bg
-/* =========================================
-   TONIR TAG — ЕДИНАЯ ЦВЕТОВАЯ СИСТЕМА
-   ========================================= */
-
-:root {
-  --bg: #111315 !important;
-  --bg-section: #191c1f !important;
-  --section: #191c1f !important;
-  --panel: #22272b !important;
-  --card: #22272b !important;
-  --panel-hover: #2c3338 !important;
-  --card-hover: #2c3338 !important;
-
-  --text: #f2f3f4 !important;
-  --muted: #c0c6ca !important;
-
-  --gold: #d6b477 !important;
-  --gold-hover: #edcc91 !important;
-
-  --line: #41494f !important;
-  --button-dark: #292f34 !important;
-}
-
-html,
-body {
-  background: #111315 !important;
-  color: #f2f3f4 !important;
-}
-
-body {
-  font-family: "Manrope", "Segoe UI", Arial, sans-serif !important;
-}
-
-/* Шапка */
-header,
-.site-header {
-  background: #171a1d !important;
-  border-bottom: 1px solid #41494f !important;
-}
-
-.nav-links a,
-.nav a {
-  color: #d0d5d9 !important;
-}
-
-.nav-links a:hover,
-.nav-links a.active,
-.nav a:hover,
-.nav a.active {
-  color: #edcc91 !important;
-}
-
-.logo,
-.logo span,
-.phone,
-.header-phone {
-  color: #edcc91 !important;
-}
-
-/* Главные заголовки */
-h1, h2, h3, h4,
-.hero h1,
-.page-hero h1 {
-  color: #f5f6f7 !important;
-}
-
-p,
-.lead,
-.muted,
-.hero p,
-.page-hero p {
-  color: #c0c6ca !important;
-}
-
-.eyebrow,
-.section-label,
-.service-category {
-  color: #edc98a !important;
-}
-
-/* Фоны секций */
-section,
-.catalog,
-.gallery-section,
-.about-main,
-.contacts-section {
-  background-color: #111315 !important;
-}
-
-section[style*="background"],
-.features,
-.booking-section {
-  background: #191c1f !important;
-}
-
-.hero,
-.page-hero,
-.gallery-hero,
-.about-hero,
-.contacts-hero {
-  background-color: #191c1f !important;
-  color: #f5f6f7 !important;
-}
-
-/* Карточки */
-.card,
-.service-card,
-.feature,
-.contact-card,
-.map,
-.map-card,
-.booking-panel,
-.booking-dialog {
-  background-color: #22272b !important;
-  color: #f2f3f4 !important;
-  border-color: #41494f !important;
-}
-
-.card-body,
-.service-body {
-  background-color: #22272b !important;
-}
-
-.card:hover,
-.service-card:hover,
-.feature:hover {
-  background-color: #2c3338 !important;
-  border-color: #d6b477 !important;
-}
-
-.card h3,
-.service-card h3,
-.feature h3,
-.contact-card h2 {
-  color: #f5f6f7 !important;
-}
-
-.card p,
-.service-description,
-.feature p,
-.contact-card p {
-  color: #c0c6ca !important;
-}
-
-.price,
-.service-price,
-.contact-label,
-.contact-item small {
-  color: #edc98a !important;
-}
-
-/* Кнопки */
-.btn,
-.action-button,
-.booking-submit,
-.details-button:not(.secondary) {
-  background: #d6b477 !important;
-  color: #17191b !important;
-  border: 1px solid #d6b477 !important;
-  font-weight: 800 !important;
-}
-
-.btn:hover,
-.action-button:hover,
-.booking-submit:hover,
-.details-button:not(.secondary):hover {
-  background: #edcc91 !important;
-  color: #111315 !important;
-  border-color: #edcc91 !important;
-}
-
-.btn-outline,
-.action-button.secondary,
-.details-button.secondary {
-  background: #292f34 !important;
-  color: #f2f3f4 !important;
-  border: 1px solid #626d75 !important;
-}
-
-.btn-outline:hover,
-.action-button.secondary:hover,
-.details-button.secondary:hover {
-  background: #353e44 !important;
-  color: #edcc91 !important;
-  border-color: #d6b477 !important;
-}
-
-/* Галерея и фильтры */
-.gallery-item {
-  background: #22272b !important;
-  border-color: #41494f !important;
-}
-
-.filter,
-.filters button,
-button.filter {
-  background: #292f34 !important;
-  color: #f2f3f4 !important;
-  border: 1px solid #626d75 !important;
-}
-
-.filter:hover,
-.filters button:hover {
-  background: #353e44 !important;
-  color: #edcc91 !important;
-  border-color: #d6b477 !important;
-}
-
-.filter.active,
-.filters button.active {
-  background: #d6b477 !important;
-  color: #17191b !important;
-  border-color: #d6b477 !important;
-}
-
-.gallery-note,
-.contact-bottom {
-  background: #22272b !important;
-  color: #c0c6ca !important;
-  border-color: #d6b477 !important;
-}
-
-/* Формы и поля */
-input,
-select,
-textarea,
-.booking-field input,
-.booking-field select,
-.booking-field textarea {
-  background: #171c20 !important;
-  color: #f5f6f7 !important;
-  border: 1px solid #626d75 !important;
-}
-
-input::placeholder,
-textarea::placeholder {
-  color: #aeb7bd !important;
-  opacity: 1 !important;
-}
-
-input:focus,
-select:focus,
-textarea:focus,
-.booking-field input:focus,
-.booking-field select:focus,
-.booking-field textarea:focus {
-  border-color: #d6b477 !important;
-  outline: 1px solid #d6b477 !important;
-}
-
-.booking-field label {
-  color: #edc98a !important;
-}
-
-.booking-heading p,
-.booking-note {
-  color: #c0c6ca !important;
-}
-
-/* Таблицы */
-table {
-  color: #f2f3f4 !important;
-}
-
-th {
-  background: #22272b !important;
-  color: #edc98a !important;
-}
-
-td {
-  color: #e5e8ea !important;
-  border-color: #41494f !important;
-}
-
-tr:nth-child(even) {
-  background: #191e22 !important;
-}
-
-/* Подвал */
-footer,
-.site-footer {
-  background: #171a1d !important;
-  border-color: #41494f !important;
-}
-
-footer p,
-.footer-copy {
-  color: #c0c6ca !important;
-}
-
-/* Ссылки */
-a {
-  transition: color .2s ease, background .2s ease;
-}
-
-.note a,
-.service-card .card-body > span,
-.contact-link {
-  color: #edc98a !important;
-}
-
-/* Мобильная версия */
-@media(max-width: 600px) {
-  .nav-links a {
-    color: #e0e4e7 !important;
-  }
-
-  .card-body,
-  .service-body {
-    padding: 19px !important;
-  }
-
-  .btn,
-  .action-button {
-    min-height: 48px;
-  }
-
-  .booking-dialog {
-    background: #22272b !important;
-  }
-}
+  --bg:#111315;
+  --bg-section:#191c1f;
+  --section:#191c1f;
+  --panel:#22272b;
+  --card:#22272b;
+  --panel-hover:#2c3338;
+  --card-hover:#2c3338;
+  --text:#f2f4f5;
+  --muted:#c0c8ce;
+  --gold:#d6b477;
+  --gold-hover:#edcc91;
+  --line:#414b52;
+  --button-dark:#292f34;
+  --radius:6px;
+  --transition:.22s ease;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,"Segoe UI",Arial,sans-serif;font-size:15px;line-height:1.65;overflow-x:hidden}
+body,button,input,textarea,select{font-family:Manrope,"Segoe UI",Arial,sans-serif}
+a{color:inherit;text-decoration:none;transition:color .2s ease,background .2s ease,border-color .2s ease}
+button{font:inherit}
+img{display:block;max-width:100%}
+.container{width:min(1180px,calc(100% - 40px));margin-inline:auto}
+header{position:sticky;top:0;z-index:1000;background:rgba(23,26,29,.97)!important;border-bottom:1px solid var(--line)!important;backdrop-filter:blur(12px)}
+.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.logo{font-size:23px;font-weight:800;letter-spacing:2px;color:var(--text)!important;white-space:nowrap}
+.logo span{color:var(--gold)!important}
+.nav-links{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.nav-links a{font-size:13px;font-weight:700;color:#d0d7dc!important}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)!important}
+.phone{color:var(--gold)!important;font-size:14px;font-weight:800;white-space:nowrap}
+section{padding:78px 0}
+h1,h2,h3,h4{color:#f4f6f7}
+p,.lead,.muted{color:var(--muted)}
+h1{line-height:1.12}
+h2{line-height:1.2}
+.eyebrow,.section-label{color:var(--gold)!important;font-size:11px;font-weight:800;letter-spacing:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border:1px solid var(--gold)!important;border-radius:6px;background:var(--gold)!important;color:#171a1d!important;font-size:13px;font-weight:800;cursor:pointer;transition:var(--transition)}
+.btn:hover{background:var(--gold-hover)!important;border-color:var(--gold-hover)!important;transform:translateY(-2px)}
+.btn-outline{background:transparent!important;color:#f2f4f5!important;border-color:#626d75!important}
+.btn-outline:hover{background:#30383e!important;color:var(--gold)!important;border-color:var(--gold)!important}
+.buttons{display:flex;gap:12px;flex-wrap:wrap}
+.hero{min-height:520px;display:flex;align-items:center;background-color:#191c1f!important;color:#f4f6f7}
+.hero-content{padding-block:65px}
+.hero h1{font-size:clamp(38px,6vw,72px);font-weight:800;letter-spacing:-1.5px}
+.hero h1 span,.about-hero h1 span,.contacts-hero h1 span,.gallery-hero h1 span{color:var(--gold)!important}
+.hero .lead{max-width:650px;font-size:16px;line-height:1.8}
+.section-head{margin-bottom:30px}
+.section-head h2{font-size:clamp(25px,4vw,38px)}
+.cards,.contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card,.service-card,.feature,.contact-card,.map,.map-card,.booking-dialog,.booking-box,.service-aside{background:#22272b!important;color:#f2f4f5!important;border:1px solid var(--line)!important;border-radius:8px}
+.card,.service-card{overflow:hidden}
+.card img{width:100%;height:220px;object-fit:cover}
+.card-body,.service-body{padding:22px;background:#22272b!important}
+.card h3,.service-card h3,.feature h3,.contact-card h2{color:#f4f6f7!important}
+.card p,.service-description,.feature p,.contact-card p{color:#c0c8ce!important}
+.price,.service-price,.contact-label,.contact-link{color:var(--gold)!important;font-weight:800}
+.card:hover,.service-card:hover,.feature:hover{border-color:var(--gold)!important;transform:translateY(-3px)}
+.note,.gallery-note,.contact-bottom{background:#22272b!important;color:#c0c8ce!important;border-left:3px solid var(--gold)!important;padding:17px 20px}
+.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:42px}
+.split>img{width:100%;max-height:420px;object-fit:cover;border-radius:8px}
+.contact-grid{grid-template-columns:1fr 1fr}
+.contact-item{padding:15px 0;border-bottom:1px solid var(--line)}
+.contact-item small{color:var(--gold)!important;font-weight:800}
+.map{padding:30px;min-height:240px}
+footer,.site-footer{background:#171a1d!important;border-top:1px solid var(--line);padding:28px 0}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
+footer p,.footer-copy{color:#c0c8ce!important;font-size:12px}
+input,select,textarea,.booking-field input,.booking-field select,.booking-field textarea{width:100%;min-width:0;background:#171c20!important;color:#f4f6f7!important;border:1px solid #626d75!important;border-radius:5px;padding:12px;font:inherit;color-scheme:dark}
+input::placeholder,textarea::placeholder{color:#aeb8bf!important;opacity:1}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)!important}
+.booking-field label{color:var(--gold)!important}
+.booking-heading p,.booking-note,.booking-description,.booking-consent{color:#c0c8ce!important}
+.booking-modal{background:rgba(0,0,0,.84)!important}
+.booking-dialog,.booking-box{background:#22272b!important;color:#f2f4f5!important;border-color:#56616a!important}
+.booking-close{color:#f2f4f5!important;background:#30383e!important;border-color:#626d75!important}
+.booking-message.success,.booking-status.success{color:#9fe0ad!important}
+.booking-message.error,.booking-status.error{color:#ff9999!important}
+.filter,.filters button,button.filter{background:#292f34!important;color:#f2f4f5!important;border:1px solid #626d75!important}
+.filter:hover,.filters button:hover{background:#353e44!important;color:var(--gold)!important;border-color:var(--gold)!important}
+.filter.active,.filters button.active{background:var(--gold)!important;color:#171a1d!important;border-color:var(--gold)!important}
+.gallery-item{background:#22272b!important;border-color:var(--line)!important}
+table{color:#f2f4f5!important}th{background:#22272b!important;color:var(--gold)!important}td{color:#e5e9ec!important;border-color:var(--line)!important}
+@media(max-width:900px){.nav{gap:14px}.nav-links{gap:12px}.phone{display:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.container{width:calc(100% - 30px)}section{padding:52px 0}.nav{align-items:flex-start;flex-direction:column;padding:14px 0;gap:12px}.nav-links{width:100%;gap:9px 16px}.nav-links a{font-size:12px}.hero{min-height:440px}.hero-content{padding-block:48px}.hero h1{font-size:clamp(34px,10vw,52px)}.cards,.contact-grid,.split{grid-template-columns:1fr}.split{gap:24px}.card img{height:210px}.footer-inner{align-items:flex-start;flex-direction:column;gap:10px}.booking-dialog,.booking-box{padding:23px 17px!important}.contact-card{padding:22px}}
+@media(max-width:420px){.buttons{flex-direction:column;align-items:stretch}.buttons .btn{width:100%}.nav-links{gap:8px 12px}.nav-links a{font-size:11px}}
