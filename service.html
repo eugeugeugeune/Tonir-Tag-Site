@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -7,35 +7,326 @@
 <meta name="theme-color" content="#11110f">
 <meta name="description" content="Подробное описание услуг TONIR TAG в Таганроге.">
 <title>Услуги TONIR TAG</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+
 <style>
-.service-intro{padding:80px 0 55px;background:linear-gradient(120deg,#211f19,#11110f)}
-.service-intro h1{max-width:850px;font-size:clamp(30px,5vw,55px);line-height:1.15;overflow-wrap:anywhere}
-.service-content{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:45px;align-items:start}
-.service-block{margin-bottom:38px}
-.service-block h2{font-size:clamp(22px,3vw,30px);margin-bottom:17px}
-.service-block p{color:#bcb9af;margin-bottom:12px;line-height:1.75}
-.service-list{list-style:none;display:grid;gap:13px;padding:0}
-.service-list li{padding:15px 18px;background:var(--panel);border:1px solid var(--line);color:#d9d6cd;line-height:1.5}
-.service-list li::before{content:"✦";color:var(--gold);margin-right:12px}
-.service-aside{background:var(--panel);border:1px solid var(--line);padding:28px;position:sticky;top:110px}
-.service-aside .price{font-size:clamp(23px,3vw,30px);margin:15px 0 22px;color:var(--gold);font-weight:800}
-.step{display:flex;gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
-.step-number{color:var(--gold);font-size:27px;font-weight:800;flex-shrink:0}
-.step p{color:var(--muted);font-size:13px;margin-top:5px}
-.service-note{font-size:12px;color:var(--muted);margin-top:20px;line-height:1.6}
-.service-buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
-@media(max-width:750px){
-.service-content{grid-template-columns:1fr;gap:25px}
-.service-aside{position:static;padding:22px}
-.service-intro{padding:55px 0 38px}
-.service-block{margin-bottom:30px}
+.service-intro {
+  padding: 80px 0 55px;
+  background: linear-gradient(120deg,#211f19,#11110f);
+}
+
+.service-intro h1 {
+  max-width: 850px;
+  font-size: clamp(30px,5vw,55px);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.service-content {
+  display: grid;
+  grid-template-columns: minmax(0,1.5fr) minmax(260px,1fr);
+  gap: 45px;
+  align-items: start;
+}
+
+.service-block {
+  margin-bottom: 38px;
+}
+
+.service-block h2 {
+  font-size: clamp(22px,3vw,30px);
+  margin-bottom: 17px;
+}
+
+.service-block p {
+  color: #c4c1b8;
+  margin-bottom: 12px;
+  line-height: 1.75;
+}
+
+.service-list {
+  list-style: none;
+  display: grid;
+  gap: 13px;
+  padding: 0;
+}
+
+.service-list li {
+  padding: 15px 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.service-list li::before {
+  content: "✦";
+  color: var(--gold);
+  margin-right: 12px;
+}
+
+.service-aside {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 28px;
+  position: sticky;
+  top: 110px;
+}
+
+.service-aside .price {
+  font-size: clamp(23px,3vw,30px);
+  margin: 15px 0 22px;
+  color: var(--gold);
+  font-weight: 800;
+}
+
+.step {
+  display: flex;
+  gap: 18px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.step-number {
+  color: var(--gold);
+  font-size: 27px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.step p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.service-note {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 20px;
+  line-height: 1.6;
+}
+
+.service-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* ОКНО ЗАПИСИ */
+
+.booking-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  background: rgba(0,0,0,.85);
+  backdrop-filter: blur(7px);
+}
+
+.booking-modal.active {
+  display: flex;
+}
+
+.booking-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 32px;
+  background: #1d1d19;
+  color: #D6D3CA;
+  border: 1px solid #D6B77E;
+  border-radius: 10px;
+  box-shadow: 0 20px 80px rgba(0,0,0,.65);
+}
+
+.booking-close {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #77766c;
+  border-radius: 50%;
+  background: #292923;
+  color: #D6D3CA;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.booking-close:hover {
+  color: #D6B77E;
+  border-color: #D6B77E;
+}
+
+.booking-heading {
+  margin-bottom: 24px;
+  padding-right: 35px;
+}
+
+.booking-heading h2 {
+  margin-bottom: 10px;
+  font-size: 30px;
+}
+
+.booking-heading p {
+  color: #AAA99F;
+  line-height: 1.6;
+}
+
+.booking-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.booking-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.booking-field.full {
+  grid-column: 1 / -1;
+}
+
+.booking-field label {
+  color: #D6B77E;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.booking-field input,
+.booking-field select,
+.booking-field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #65645B;
+  border-radius: 4px;
+  background: #292923;
+  color: #D6D3CA;
+  font: inherit;
+  font-size: 14px;
+  color-scheme: dark;
+}
+
+.booking-field input:focus,
+.booking-field select:focus,
+.booking-field textarea:focus {
+  outline: 1px solid #D6B77E;
+  border-color: #D6B77E;
+}
+
+.booking-field textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.booking-submit {
+  grid-column: 1 / -1;
+  min-height: 50px;
+  border: 1px solid #D6B77E;
+  border-radius: 4px;
+  background: #D6B77E;
+  color: #171611;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.booking-submit:hover {
+  background: #E8CCA0;
+}
+
+.booking-submit:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.booking-message {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.booking-message.success {
+  color: #8ed6a0;
+}
+
+.booking-message.error {
+  color: #ff8585;
+}
+
+.booking-note {
+  grid-column: 1 / -1;
+  color: #AAA99F;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+body.booking-open {
+  overflow: hidden;
+}
+
+@media(max-width:750px) {
+  .service-content {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .service-aside {
+    position: static;
+    padding: 22px;
+  }
+
+  .service-intro {
+    padding: 55px 0 38px;
+  }
+
+  .service-block {
+    margin-bottom: 30px;
+  }
+}
+
+@media(max-width:560px) {
+  .booking-modal {
+    padding: 8px;
+  }
+
+  .booking-dialog {
+    max-height: 96vh;
+    padding: 25px 17px;
+  }
+
+  .booking-form {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-field.full,
+  .booking-submit,
+  .booking-message,
+  .booking-note {
+    grid-column: 1;
+  }
+
+  .booking-heading h2 {
+    font-size: 25px;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -53,6 +344,7 @@
 </header>
 
 <main>
+
 <section class="service-intro">
 <div class="container">
 <p class="eyebrow">TONIR TAG / НАШИ УСЛУГИ</p>
@@ -63,7 +355,9 @@
 
 <section>
 <div class="container service-content">
+
 <div>
+
 <div class="service-block">
 <p class="section-label">01 / ОПИСАНИЕ</p>
 <h2>Что входит в услугу</h2>
@@ -87,6 +381,7 @@
 <h2>Что вы получаете</h2>
 <p id="service-result"></p>
 </div>
+
 </div>
 
 <aside class="service-aside">
@@ -94,9 +389,10 @@
 <h3 id="aside-title">Детейлинг</h3>
 <p class="muted" style="margin-top:12px">Стоимость согласно прайс-листу.</p>
 <div class="price" id="service-price"></div>
-<a class="btn" id="booking-link" href="https://t.me/TonirTag_Bot">Записаться</a>
+<button class="btn js-open-booking" type="button">Записаться</button>
 <p class="service-note">Точную стоимость и доступность работ уточняйте у специалиста.</p>
 </aside>
+
 </div>
 </section>
 
@@ -106,12 +402,89 @@
 <h2>Ваш автомобиль заслуживает большего</h2>
 <p class="lead">Подберём подходящий вариант ухода и ответим на ваши вопросы.</p>
 <div class="service-buttons">
-<a href="https://t.me/TonirTag_Bot" class="btn">Оставить заявку ↗</a>
+<button type="button" class="btn js-open-booking">Оставить заявку ↗</button>
 <a href="services.html" class="btn btn-outline">Все услуги</a>
 </div>
 </div>
 </section>
+
 </main>
+
+<!-- ФОРМА ЗАПИСИ -->
+
+<div class="booking-modal" id="bookingModal" aria-hidden="true">
+<div class="booking-dialog" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+
+<button class="booking-close" id="closeBooking" type="button" aria-label="Закрыть">×</button>
+
+<div class="booking-heading">
+<div class="section-label">TONIR TAG / BOOKING</div>
+<h2 id="bookingTitle">ЗАПИСЬ В СТУДИЮ</h2>
+<p>Заполните форму, и мы свяжемся с вами для подтверждения записи.</p>
+</div>
+
+<form class="booking-form" id="bookingForm">
+
+<div class="booking-field">
+<label for="name">Ваше имя *</label>
+<input id="name" name="name" type="text" placeholder="Как к вам обращаться" required>
+</div>
+
+<div class="booking-field">
+<label for="phone">Телефон *</label>
+<input id="phone" name="phone" type="tel" placeholder="+7 900 000-00-00" required>
+</div>
+
+<div class="booking-field full">
+<label for="car">Автомобиль</label>
+<input id="car" name="car" type="text" placeholder="Марка и модель автомобиля">
+</div>
+
+<div class="booking-field full">
+<label for="service">Услуга *</label>
+<select id="service" name="service" required>
+<option value="">Выберите услугу</option>
+<option value="Атермальная тонировка 2 боковых стёкол — 4 000 ₽">Атермальная тонировка 2 боковых стёкол — 4 000 ₽</option>
+<option value="Атермальная тонировка лобового стекла — 6 000 ₽">Атермальная тонировка лобового стекла — 6 000 ₽</option>
+<option value="Тонирование задней полусферы — 8 000 ₽">Тонирование задней полусферы — 8 000 ₽</option>
+<option value="Тонирование 2 боковых стёкол — 4 000 ₽">Тонирование 2 боковых стёкол — 4 000 ₽</option>
+<option value="Бронирование кузова — 4 000 ₽">Бронирование кузова — 4 000 ₽</option>
+<option value="Бронирование лобового стекла PPF — 18 000 ₽">Бронирование лобового стекла PPF — 18 000 ₽</option>
+<option value="Бронирование оптики полиуретановой плёнкой — 4 000 ₽">Бронирование оптики полиуретановой плёнкой — 4 000 ₽</option>
+<option value="Полировка и керамика — 35 000 ₽">Полировка и керамика — 35 000 ₽</option>
+<option value="Полировка кузова — 15 000 ₽">Полировка кузова — 15 000 ₽</option>
+<option value="Химчистка салона автомобиля — 12 000 ₽">Химчистка салона автомобиля — 12 000 ₽</option>
+</select>
+</div>
+
+<div class="booking-field">
+<label for="date">Дата записи *</label>
+<input id="date" name="date" type="date" required>
+</div>
+
+<div class="booking-field">
+<label for="time">Свободное время *</label>
+<select id="time" name="time" required disabled>
+<option value="">Сначала выберите дату</option>
+</select>
+</div>
+
+<div class="booking-field full">
+<label for="comment">Комментарий</label>
+<textarea id="comment" name="comment" placeholder="Дополнительная информация"></textarea>
+</div>
+
+<button class="booking-submit" id="submitButton" type="submit">ОТПРАВИТЬ ЗАЯВКУ</button>
+
+<div class="booking-message" id="bookingMessage" aria-live="polite"></div>
+
+<div class="booking-note">
+* Обязательные поля. После отправки заявки дождитесь подтверждения от студии.
+</div>
+
+</form>
+</div>
+</div>
 
 <footer>
 <div class="container footer-inner">
@@ -128,6 +501,7 @@ title:"Атермальная тонировка двух боковых стё�
 subtitle:"Атермальная защитная тонировка по ГОСТу.",
 description:"Установка атермальной плёнки на два боковых стекла. Такая плёнка помогает уменьшить поступление солнечного тепла и повышает комфорт в салоне. Соблюдение требований к светопропусканию необходимо проверять для конкретного материала и автомобиля.",
 price:"4 000 ₽",
+booking:"Атермальная тонировка 2 боковых стёкол — 4 000 ₽",
 steps:[
 ["01","Консультация","Подбираем подходящую плёнку."],
 ["02","Подготовка","Очищаем стёкла и подготавливаем рабочую поверхность."],
@@ -143,6 +517,7 @@ title:"Атермальная тонировка лобового стекла",
 subtitle:"Защита от солнечного тепла и комфорт во время поездок.",
 description:"Нанесение атермальной плёнки на лобовое стекло. Перед установкой важно учитывать светопропускание и требования законодательства.",
 price:"6 000 ₽",
+booking:"Атермальная тонировка лобового стекла — 6 000 ₽",
 steps:[
 ["01","Подбор материала","Выбираем плёнку с подходящими характеристиками."],
 ["02","Подготовка стекла","Тщательно очищаем поверхность."],
@@ -158,6 +533,7 @@ title:"Тонировка задней полусферы",
 subtitle:"Тонирование задних стёкол автомобиля.",
 description:"Установка тонировочной плёнки на заднюю полусферу автомобиля. Плёнка подбирается с учётом пожеланий владельца и особенностей стёкол.",
 price:"8 000 ₽",
+booking:"Тонирование задней полусферы — 8 000 ₽",
 steps:[
 ["01","Подбор плёнки","Согласовываем оттенок и характеристики."],
 ["02","Подготовка","Очищаем стёкла."],
@@ -173,6 +549,7 @@ title:"Тонировка двух боковых стёкол",
 subtitle:"Качественная установка автомобильной тонировочной плёнки.",
 description:"Тонирование двух боковых стёкол с подбором плёнки под пожелания владельца автомобиля.",
 price:"4 000 ₽",
+booking:"Тонирование 2 боковых стёкол — 4 000 ₽",
 steps:[
 ["01","Выбор плёнки","Подбираем подходящий материал."],
 ["02","Подготовка","Очищаем стёкла."],
@@ -188,6 +565,7 @@ title:"Бронирование кузова",
 subtitle:"Дополнительная защита автомобильных поверхностей.",
 description:"Нанесение защитной плёнки на выбранные элементы кузова. Объём работ и материал согласовываются перед началом.",
 price:"4 000 ₽",
+booking:"Бронирование кузова — 4 000 ₽",
 steps:[
 ["01","Осмотр","Определяем элементы для защиты."],
 ["02","Подбор плёнки","Выбираем подходящий материал."],
@@ -203,98 +581,8 @@ title:"Бронирование лобового стекла PPF",
 subtitle:"Защитная плёнка для лобового стекла.",
 description:"Установка специальной защитной плёнки на лобовое стекло. Материал подбирается для соответствующего применения и согласовывается со специалистом.",
 price:"18 000 ₽",
+booking:"Бронирование лобового стекла PPF — 18 000 ₽",
 steps:[
 ["01","Осмотр стекла","Проверяем состояние поверхности."],
 ["02","Подбор материала","Выбираем подходящую плёнку."],
-["03","Подготовка","Очищаем стекло."],
-["04","Установка","Наносим защитный материал."],
-["05","Проверка","Проверяем качество и прилегание."]
-],
-tools:["Защитная плёнка для стекла","Монтажные инструменты","Ракели","Средства очистки"],
-result:"Лобовое стекло получает дополнительный защитный слой. Условия эксплуатации и ухода за плёнкой уточняются при записи."
-},
-headlight_film: {
-title:"Бронирование оптики",
-subtitle:"Защита двух автомобильных фар.",
-description:"Оклейка двух фар защитной плёнкой, предназначенной для автомобильной оптики.",
-price:"4 000 ₽",
-steps:[
-["01","Осмотр фар","Оцениваем состояние оптики."],
-["02","Подготовка","Очищаем поверхность фар."],
-["03","Раскрой","Подготавливаем плёнку."],
-["04","Оклейка","Наносим материал на обе фары."],
-["05","Проверка","Проверяем края и внешний вид."]
-],
-tools:["Плёнка для защиты оптики","Монтажные ракели","Инструменты для раскроя","Средства очистки"],
-result:"Обе фары получают защитное покрытие."
-},
-ceramic: {
-title:"Полировка кузова + керамика",
-subtitle:"Комплексное восстановление блеска и защита лакокрасочного покрытия.",
-description:"Комплекс включает подготовку кузова, полировку и нанесение керамического защитного состава. Конкретная технология зависит от состояния лакокрасочного покрытия.",
-price:"35 000 ₽",
-steps:[
-["01","Осмотр","Оцениваем состояние кузова."],
-["02","Мойка и очистка","Удаляем загрязнения."],
-["03","Полировка","Восстанавливаем блеск и подготавливаем поверхность."],
-["04","Подготовка","Очищаем поверхность перед нанесением состава."],
-["05","Керамика","Наносим защитный состав."]
-],
-tools:["Полировальное оборудование","Полировальные круги и пасты","Керамические составы","Аппликаторы","Микрофибра"],
-result:"Кузов получает обновлённый внешний вид, блеск и дополнительный защитный слой."
-},
-polishing: {
-title:"Полировка кузова",
-subtitle:"Возвращаем лакокрасочному покрытию глубину цвета и блеск.",
-description:"Полировка позволяет уменьшить видимость подходящих для обработки мелких царапин и потёртостей. Перед началом работ оценивается состояние покрытия.",
-price:"15 000 ₽",
-steps:[
-["01","Осмотр кузова","Оцениваем состояние лакокрасочного покрытия."],
-["02","Мойка и очистка","Удаляем загрязнения."],
-["03","Подготовка","Готовим поверхность к полировке."],
-["04","Полировка","Подбираем оборудование, круги и пасты."],
-["05","Проверка","Контролируем результат при освещении."]
-],
-tools:["Полировальные машинки","Полировальные круги","Полировальные пасты","Микрофибра","Средства для очистки"],
-result:"Улучшается блеск и внешний вид лакокрасочного покрытия."
-},
-cleaning: {
-title:"Химчистка салона автомобиля",
-subtitle:"Глубокая очистка интерьера и возвращение салону ухоженного вида.",
-description:"Химчистка направлена на удаление загрязнений из тканевых, ковровых и других подходящих для обработки поверхностей салона.",
-price:"12 000 ₽",
-steps:[
-["01","Осмотр салона","Определяем материалы и загрязнения."],
-["02","Сухая уборка","Удаляем пыль и свободные загрязнения."],
-["03","Подбор средств","Подбираем составы для материалов."],
-["04","Очистка","Обрабатываем поверхности подходящим оборудованием."],
-["05","Контроль","Проверяем качество очистки."]
-],
-tools:["Профессиональные очистители","Оборудование для химчистки","Щётки","Пылесос","Микрофибровые салфетки"],
-result:"Более чистый и ухоженный интерьер автомобиля."
-}
-};
-
-const params = new URLSearchParams(window.location.search);
-const type = params.get("type") || "polishing";
-const service = services[type] || services.polishing;
-
-document.title = service.title + " — TONIR TAG";
-document.getElementById("service-title").textContent = service.title;
-document.getElementById("service-subtitle").textContent = service.subtitle;
-document.getElementById("service-description").textContent = service.description;
-document.getElementById("aside-title").textContent = service.title;
-document.getElementById("service-price").textContent = service.price;
-document.getElementById("service-result").textContent = service.result;
-
-document.getElementById("service-steps").innerHTML = service.steps.map(step =>
-  `<div class="step"><div class="step-number">${step[0]}</div><div><strong>${step[1]}</strong><p>${step[2]}</p></div></div>`
-).join("");
-
-document.getElementById("service-tools").innerHTML = service.tools.map(tool =>
-  `<li>${tool}</li>`
-).join("");
-</script>
-
-</body>
-</html>
+["03","Подготовка","Очищаем стекло
