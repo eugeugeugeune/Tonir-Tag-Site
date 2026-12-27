@@ -4,48 +4,279 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0c0c">
 <title>О студии — TONIR TAG</title>
-<meta name="description" content="TONIR TAG — демонстрационная страница детейлинг-студии в Таганроге.">
+<meta name="description" content="TONIR TAG — автомобильный детейлинг, тонировка и защита кузова в Таганроге.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Manrope', Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+.about-hero {
+    padding: 80px 0 60px;
+    background: linear-gradient(135deg, #191916, #090909);
+}
+
+.about-hero h1 {
+    font-size: clamp(32px, 6vw, 58px);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+.about-hero p {
+    max-width: 650px;
+    margin-top: 20px;
+    color: #aaa;
+    line-height: 1.8;
+}
+
+.about-main {
+    padding: 65px 0;
+}
+
+.about-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 45px;
+}
+
+.about-image {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    border-radius: 12px;
+    background: #222;
+}
+
+.about-text p {
+    margin-top: 18px;
+    color: #aaa;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.features {
+    padding: 65px 0;
+    background: #191916;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 35px;
+}
+
+.feature {
+    padding: 25px;
+    border: 1px solid #33332d;
+    border-radius: 12px;
+    background: #11110f;
+}
+
+.feature-number {
+    color: #c5a15b;
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.feature h3 {
+    margin-top: 15px;
+    font-size: 17px;
+}
+
+.feature p {
+    margin-top: 10px;
+    color: #999;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.about-cta {
+    padding: 65px 0;
+}
+
+.about-cta p {
+    margin: 15px 0 25px;
+    color: #aaa;
+    line-height: 1.7;
+}
+
+@media(max-width: 750px) {
+    .about-hero {
+        padding: 55px 0 40px;
+    }
+
+    .about-main,
+    .features,
+    .about-cta {
+        padding: 45px 0;
+    }
+
+    .about-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .about-image {
+        height: 270px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .feature {
+        padding: 20px;
+    }
+}
+</style>
 </head>
+
 <body>
-<header><div class="container nav">
-<a class="logo" href="index.html">TONIR <span>TAG</span></a>
-<nav class="nav-links">
-<a href="index.html">Главная</a>
-<a href="services.html">Услуги</a>
-<a href="gallery.html">Галерея</a>
-<a class="active" href="about.html">О студии</a>
-<a href="contacts.html">Контакты</a>
-</nav>
-<a class="phone" href="tel:+79289880093">+7 928 988-00-93</a>
-</div></header>
 
-<div class="page-hero"><div class="container">
-<div class="section-label">TONIR TAG / ABOUT</div>
-<h1>БОЛЬШЕ, ЧЕМ <span>УХОД</span></h1>
-<p>Внимание к деталям, эстетика автомобиля и забота о его внешнем виде.</p>
-</div></div>
+<header>
+    <div class="container nav">
+        <a class="logo" href="index.html">TONIR <span>TAG</span></a>
 
-<section><div class="container split">
-<img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1100&q=85" alt="Автомобиль в процессе ухода">
-<div>
-<div class="section-label">НАШ ПОДХОД</div>
-<h2>КАЖДАЯ ДЕТАЛЬ ИМЕЕТ ЗНАЧЕНИЕ</h2>
-<p class="muted" style="margin-top:20px">Детейлинг — это комплексный уход за автомобилем, в котором важны аккуратность, правильный подбор материалов и внимание к каждой поверхности.</p>
-<p class="muted" style="margin-top:15px">Наша задача — помочь автомобилю сохранить привлекательный внешний вид и подобрать подходящие процедуры под конкретные пожелания владельца.</p>
-<div class="features">
-<div class="feature"><strong>Внимание к деталям</strong><p>Аккуратная работа с поверхностями.</p></div>
-<div class="feature"><strong>Индивидуальный подход</strong><p>Подбор процедур под задачу.</p></div>
-<div class="feature"><strong>Эстетика</strong><p>Красота и ухоженный вид автомобиля.</p></div>
-<div class="feature"><strong>Консультация</strong><p>Помощь с выбором услуги.</p></div>
-</div>
-<div style="margin-top:30px"><a class="btn" href="services.html">Посмотреть услуги</a></div>
-</div>
-</div></section>
+        <nav class="nav-links">
+            <a href="index.html">Главная</a>
+            <a href="services.html">Услуги</a>
+            <a href="gallery.html">Галерея</a>
+            <a class="active" href="about.html">О студии</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
 
-<footer><div class="container footer-inner">
-<a class="logo" href="index.html">TONIR <span>TAG</span></a>
-<p>Демонстрационный сайт · Таганрог</p>
-</div></footer>
-</body></html>
+        <a class="phone" href="tel:+79289880093">+7 928 988-00-93</a>
+    </div>
+</header>
+
+<main>
+
+<section class="about-hero">
+    <div class="container">
+        <div class="section-label">ABOUT TONIR TAG</div>
+        <h1>АВТОМОБИЛЬНАЯ<br><span>ЭСТЕТИКА</span></h1>
+        <p>
+            TONIR TAG — пространство автомобильного ухода,
+            где внимание к деталям и аккуратность имеют значение.
+        </p>
+    </div>
+</section>
+
+<section class="about-main">
+    <div class="container about-layout">
+
+        <img
+            class="about-image"
+            src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1200&q=85"
+            alt="Демонстрационная фотография автомобильного детейлинга"
+            loading="lazy"
+            onerror="this.style.visibility='hidden'">
+
+        <div class="about-text">
+            <div class="section-label">OUR APPROACH</div>
+            <h2>КАЖДАЯ ДЕТАЛЬ ИМЕЕТ ЗНАЧЕНИЕ</h2>
+
+            <p>
+                Внешний вид автомобиля складывается из мелочей:
+                состояния лакокрасочного покрытия, чистоты салона,
+                прозрачности стекол и аккуратности каждого элемента.
+            </p>
+
+            <p>
+                Мы собрали на сайте основные направления автомобильного
+                ухода: тонировку, бронирование пленкой, полировку,
+                керамическую защиту и химчистку салона.
+            </p>
+
+            <p>
+                Наша задача — помочь подобрать подходящую услугу
+                и сделать процесс обращения максимально удобным.
+            </p>
+
+            <div class="buttons" style="margin-top:25px">
+                <a class="btn" href="services.html">Услуги и цены</a>
+                <a class="btn btn-outline" href="contacts.html">Связаться с нами</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="features">
+    <div class="container">
+        <div class="section-label">WHY TONIR TAG</div>
+        <h2>НАШ ПОДХОД</h2>
+
+        <div class="feature-grid">
+
+            <div class="feature">
+                <div class="feature-number">01</div>
+                <h3>ВНИМАНИЕ К ДЕТАЛЯМ</h3>
+                <p>
+                    В автомобильном уходе важны аккуратность,
+                    последовательность и качество исполнения.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-number">02</div>
+                <h3>ПОНЯТНЫЙ ПРАЙС</h3>
+                <p>
+                    Основные услуги и цены собраны в одном месте,
+                    чтобы было проще выбрать нужную работу.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-number">03</div>
+                <h3>УДОБНАЯ СВЯЗЬ</h3>
+                <p>
+                    Можно позвонить или перейти в Telegram,
+                    чтобы уточнить детали и обсудить запись.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="about-cta">
+    <div class="container">
+        <div class="section-label">CONTACT TONIR TAG</div>
+        <h2>ВАШ АВТОМОБИЛЬ ЗАСЛУЖИВАЕТ ВНИМАНИЯ</h2>
+        <p>
+            Посмотрите доступные услуги или свяжитесь с нами
+            для уточнения деталей.
+        </p>
+
+        <div class="buttons">
+            <a class="btn" href="contacts.html">Записаться ↗</a>
+            <a class="btn btn-outline" href="services.html">Посмотреть прайс</a>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container footer-inner">
+        <a class="logo" href="index.html">TONIR <span>TAG</span></a>
+        <p>Детейлинг · Таганрог</p>
+        <p>TONIR TAG © 2026</p>
+    </div>
+</footer>
+
+</body>
+</html>
