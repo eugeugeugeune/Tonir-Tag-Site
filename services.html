@@ -6,36 +6,76 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#11110f">
 <title>Услуги и цены — TONIR TAG</title>
-<meta name="description" content="Полировка, керамика, химчистка и оклейка автомобилей в Таганроге.">
+<meta name="description" content="Атермальная тонировка, бронирование кузова, PPF, полировка и химчистка автомобилей в Таганроге.">
 <link rel="stylesheet" href="style.css">
+
 <style>
-.service-card{
-display:block;
-color:inherit;
-transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;
+.price-section {
+    margin-bottom: 55px;
 }
-.service-card:hover{
-transform:translateY(-7px);
-border-color:var(--gold);
-box-shadow:0 15px 40px rgba(0,0,0,.25);
+.price-section h2 {
+    font-size: clamp(25px, 4vw, 36px);
+    margin-bottom: 24px;
 }
-.service-card img{transition:transform .6s ease,filter .4s ease}
-.service-card:hover img{transform:scale(1.045);filter:brightness(.85)}
-.service-card .card-body{position:relative}
-.service-more{
-display:inline-flex;
-align-items:center;
-gap:12px;
-color:var(--gold);
-font-size:11px;
-letter-spacing:1.5px;
-text-transform:uppercase;
-margin-top:22px;
+.price-section h2 span {
+    color: var(--gold);
 }
-.service-more span{transition:transform .3s ease;font-size:18px}
-.service-card:hover .service-more span{transform:translateX(7px)}
+.price-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+.price-item {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 23px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    transition: .3s;
+}
+.price-item:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+}
+.price-name {
+    font-size: 15px;
+    font-weight: 600;
+}
+.price-description {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+.price-value {
+    color: var(--gold);
+    font-size: 19px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+.price-intro {
+    color: var(--muted);
+    max-width: 650px;
+    margin-top: 18px;
+}
+.price-action {
+    margin-top: 35px;
+}
+@media(max-width:650px) {
+    .price-list {
+        grid-template-columns: 1fr;
+    }
+    .price-item {
+        padding: 19px;
+    }
+    .price-value {
+        font-size: 17px;
+    }
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -54,80 +94,158 @@ margin-top:22px;
 
 <div class="page-hero">
 <div class="container">
-<div class="section-label">TONIR TAG / SERVICES</div>
-<h1>НАШИ <span>УСЛУГИ</span></h1>
-<p>Профессиональный уход за автомобилем и защита его внешнего вида. Выберите услугу, чтобы узнать подробнее о процессе работы.</p>
+<div class="section-label">TONIR TAG / PRICE LIST</div>
+<h1>УСЛУГИ <span>И ЦЕНЫ</span></h1>
+<p>Тонировка, защита кузова, бронирование плёнкой и профессиональный уход за автомобилем.</p>
 </div>
 </div>
 
 <section>
 <div class="container">
-<div class="cards">
 
-<a class="card service-card" href="service.html?type=polishing">
-<img src="https://images.unsplash.com/photo-1632823471565-1ecdf5c7e9e9?auto=format&fit=crop&w=900&q=80" alt="Полировка автомобиля" loading="lazy">
-<div class="card-body">
-<h3>Полировка кузова</h3>
-<p>Удаление мелких царапин, восстановление блеска и глубины цвета лакокрасочного покрытия.</p>
-<div class="price">от 12 000 ₽</div>
-<div class="service-more">Подробнее об услуге <span>→</span></div>
+<div class="price-section">
+<h2>🌡 Атермальная защитная <span>тонировка по ГОСТу</span></h2>
+<div class="price-list">
+
+<div class="price-item">
+<div>
+<div class="price-name">Атермальная тонировка 2 боковых стёкол</div>
+<div class="price-description">2 стекла</div>
 </div>
-</a>
-
-<a class="card service-card" href="service.html?type=ceramic">
-<img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=900&q=80" alt="Керамическое покрытие" loading="lazy">
-<div class="card-body">
-<h3>Керамика</h3>
-<p>Защитное покрытие, гидрофобный эффект и облегчение последующего ухода за кузовом.</p>
-<div class="price">от 15 000 ₽</div>
-<div class="service-more">Подробнее об услуге <span>→</span></div>
-</div>
-</a>
-
-<a class="card service-card" href="service.html?type=cleaning">
-<img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=900&q=80" alt="Химчистка салона" loading="lazy">
-<div class="card-body">
-<h3>Химчистка салона</h3>
-<p>Комплексная очистка сидений, ковров, потолка и других элементов интерьера.</p>
-<div class="price">от 7 000 ₽</div>
-<div class="service-more">Подробнее об услуге <span>→</span></div>
-</div>
-</a>
-
-<a class="card service-card" href="service.html?type=film">
-<img src="https://images.unsplash.com/photo-1613214150384-6f7a9a7a5a36?auto=format&fit=crop&w=900&q=80" alt="Оклейка автомобиля" loading="lazy">
-<div class="card-body">
-<h3>Оклейка плёнкой</h3>
-<p>Защитная и декоративная оклейка отдельных элементов автомобиля.</p>
-<div class="price">от 5 000 ₽</div>
-<div class="service-more">Подробнее об услуге <span>→</span></div>
-</div>
-</a>
-
-<a class="card service-card" href="service.html?type=detailing">
-<img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80" alt="Комплексный детейлинг" loading="lazy">
-<div class="card-body">
-<h3>Комплексный детейлинг</h3>
-<p>Комплекс процедур по уходу за автомобилем с учётом его состояния.</p>
-<div class="price">от 10 000 ₽</div>
-<div class="service-more">Подробнее об услуге <span>→</span></div>
-</div>
-</a>
-
+<div class="price-value">4 000 ₽</div>
 </div>
 
-<p class="note">Цены условные, указаны для демонстрации сайта. Итоговая стоимость зависит от автомобиля и объёма работ.</p>
+<div class="price-item">
+<div>
+<div class="price-name">Атермальная тонировка лобового стекла</div>
+<div class="price-description">1 стекло</div>
+</div>
+<div class="price-value">6 000 ₽</div>
+</div>
 
-<div style="margin-top:35px">
+</div>
+</div>
+
+<div class="price-section">
+<h2>🚘 <span>Тонировка</span></h2>
+<div class="price-list">
+
+<div class="price-item">
+<div>
+<div class="price-name">Тонирование задней полусферы</div>
+<div class="price-description">3 стекла</div>
+</div>
+<div class="price-value">8 000 ₽</div>
+</div>
+
+<div class="price-item">
+<div>
+<div class="price-name">Тонирование 2 боковых стёкол</div>
+<div class="price-description">2 стекла</div>
+</div>
+<div class="price-value">4 000 ₽</div>
+</div>
+
+</div>
+</div>
+
+<div class="price-section">
+<h2>🛡 <span>Бронирование кузова</span></h2>
+<div class="price-list">
+
+<div class="price-item">
+<div>
+<div class="price-name">Бронирование кузова</div>
+</div>
+<div class="price-value">4 000 ₽</div>
+</div>
+
+</div>
+</div>
+
+<div class="price-section">
+<h2>🔰 Бронирование <span>плёнкой PPF</span></h2>
+<div class="price-list">
+
+<div class="price-item">
+<div>
+<div class="price-name">Бронирование лобового стекла</div>
+</div>
+<div class="price-value">18 000 ₽</div>
+</div>
+
+</div>
+</div>
+
+<div class="price-section">
+<h2>✨ Бронирование <span>полиуретановой плёнкой</span></h2>
+<div class="price-list">
+
+<div class="price-item">
+<div>
+<div class="price-name">Бронирование оптики</div>
+<div class="price-description">2 фары</div>
+</div>
+<div class="price-value">4 000 ₽</div>
+</div>
+
+</div>
+</div>
+
+<div class="price-section">
+<h2>💎 <span>Детейлинг</span></h2>
+<div class="price-list">
+
+<div class="price-item">
+<div>
+<div class="price-name">Полировка и керамика</div>
+</div>
+<div class="price-value">35 000 ₽</div>
+</div>
+
+</div>
+</div>
+
+<div class="price-section">
+<h2>🔧 <span>Полировка</span></h2>
+<div class="price-list">
+
+<div class="price-item">
+<div>
+<div class="price-name">Полировка кузова</div>
+</div>
+<div class="price-value">15 000 ₽</div>
+</div>
+
+</div>
+</div>
+
+<div class="price-section">
+<h2>🧽 <span>Химчистка</span></h2>
+<div class="price-list">
+
+<div class="price-item">
+<div>
+<div class="price-name">Химчистка салона автомобиля</div>
+</div>
+<div class="price-value">12 000 ₽</div>
+</div>
+
+</div>
+</div>
+
+<div class="price-action">
 <a class="btn" href="https://t.me/TonirTag_Bot">Записаться в Telegram ↗</a>
 </div>
+
 </div>
 </section>
 
 <footer>
 <div class="container footer-inner">
 <a class="logo" href="index.html">TONIR <span>TAG</span></a>
-<p>Демонстрационный сайт · Таганрог</p>
+<p>TONIR TAG · Таганрог</p>
+<p>TONIR TAG © 2026</p>
 </div>
 </footer>
 
