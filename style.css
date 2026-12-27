@@ -1,11 +1,13 @@
 ```css
 :root {
-  --bg: #11110f;
-  --panel: #1b1b17;
-  --text: #f1efe8;
-  --muted: #a19f96;
-  --gold: #c6a878;
-  --line: rgba(255,255,255,.13);
+  --bg: #10100f;
+  --panel: #1b1b19;
+  --panel-light: #242420;
+  --text: #ffffff;
+  --muted: #c4c4bd;
+  --gold: #e2bd7a;
+  --gold-hover: #f0d19a;
+  --line: rgba(255,255,255,.2);
 }
 
 * {
@@ -42,9 +44,15 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
-button {
+button,
+input,
+select,
+textarea {
   font: inherit;
   -webkit-tap-highlight-color: transparent;
+}
+
+button {
   touch-action: manipulation;
 }
 
@@ -53,8 +61,10 @@ button {
   margin: auto;
 }
 
+/* Шапка */
+
 header {
-  background: #11110f;
+  background: #10100f;
   border-bottom: 1px solid var(--line);
   position: sticky;
   top: 0;
@@ -70,6 +80,7 @@ header {
 }
 
 .logo {
+  color: #fff;
   font-size: 22px;
   font-weight: 800;
   letter-spacing: 3px;
@@ -91,12 +102,13 @@ header {
   font-size: 11px;
   letter-spacing: 1.2px;
   text-transform: uppercase;
-  color: #ccc;
+  color: #eeeeea;
+  transition: color .2s;
 }
 
 .nav-links a:hover,
 .nav-links a.active {
-  color: var(--gold);
+  color: var(--gold-hover);
 }
 
 .phone {
@@ -106,14 +118,15 @@ header {
   white-space: nowrap;
 }
 
+/* Главный экран */
+
 .hero {
   min-height: 620px;
   display: flex;
   align-items: center;
-  background:
-    linear-gradient(90deg, rgba(0,0,0,.9), rgba(0,0,0,.35)),
-    url('https://717detailing.com/assets/hero-car-DSLdKBKS.jpg') center/cover;
   background-color: #171715;
+  background-position: center;
+  background-size: cover;
 }
 
 .hero-content {
@@ -128,11 +141,13 @@ header {
   letter-spacing: 2.5px;
   text-transform: uppercase;
   margin-bottom: 18px;
+  font-weight: 800;
 }
 
 h1,
 h2,
 h3 {
+  color: #fff;
   font-family: "Manrope", "Segoe UI", Arial, sans-serif;
   font-weight: 800;
   line-height: 1.12;
@@ -161,16 +176,19 @@ h3 {
 }
 
 p {
+  color: inherit;
   overflow-wrap: break-word;
 }
 
 .lead {
-  color: #c5c2b9;
+  color: #e1e1dc;
   max-width: 620px;
   margin: 22px 0 30px;
   font-size: 16px;
   line-height: 1.8;
 }
+
+/* Кнопки */
 
 .btn {
   display: inline-flex;
@@ -179,9 +197,9 @@ p {
   min-height: 48px;
   padding: 14px 24px;
   background: var(--gold);
-  color: #171611;
+  color: #17140f !important;
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: .8px;
   text-transform: uppercase;
   text-align: center;
@@ -192,19 +210,21 @@ p {
 }
 
 .btn:hover {
-  background: #e0c397;
+  background: var(--gold-hover);
+  border-color: var(--gold-hover);
+  color: #111 !important;
 }
 
 .btn-outline {
-  background: transparent;
-  color: var(--text);
-  border-color: #777;
+  background: #171715;
+  color: #fff !important;
+  border-color: #aaa;
 }
 
 .btn-outline:hover {
-  color: var(--gold);
-  border-color: var(--gold);
-  background: transparent;
+  color: var(--gold-hover) !important;
+  border-color: var(--gold-hover);
+  background: #242420;
 }
 
 .buttons {
@@ -212,6 +232,8 @@ p {
   gap: 12px;
   flex-wrap: wrap;
 }
+
+/* Секции */
 
 section {
   padding: 85px 0;
@@ -222,8 +244,10 @@ section {
 }
 
 .muted {
-  color: var(--muted);
+  color: var(--muted) !important;
 }
+
+/* Карточки услуг */
 
 .cards {
   display: grid;
@@ -237,6 +261,7 @@ section {
   border: 1px solid var(--line);
   overflow: hidden;
   transition: .25s;
+  color: #fff;
 }
 
 .card:hover {
@@ -255,33 +280,60 @@ section {
 
 .card-body {
   padding: 23px;
+  color: #fff;
+}
+
+.card h3 {
+  color: #fff !important;
 }
 
 .card p {
-  color: var(--muted);
+  color: #c8c8c1 !important;
   font-size: 13px;
   margin-top: 10px;
   line-height: 1.75;
 }
 
 .price {
-  color: var(--gold);
+  color: var(--gold) !important;
   font-size: 18px;
-  font-weight: 800;
+  font-weight: 900;
   margin-top: 18px;
 }
 
+.service-card {
+  display: block;
+  text-decoration: none;
+  color: #fff;
+  transition: transform .3s ease, border-color .3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+}
+
+.service-card .card-body > span {
+  display: inline-block;
+  margin-top: 15px;
+  color: var(--gold) !important;
+}
+
+/* Заголовки внутренних страниц */
+
 .page-hero {
   padding: 85px 0 65px;
-  background: linear-gradient(90deg, #191916, #11110f);
+  background: linear-gradient(90deg, #20201c, #11110f);
 }
 
 .page-hero p {
-  color: var(--muted);
+  color: #d0d0ca !important;
   max-width: 650px;
   margin-top: 17px;
   line-height: 1.8;
 }
+
+/* Галерея */
 
 .gallery {
   display: grid;
@@ -294,7 +346,7 @@ section {
   overflow: hidden;
   cursor: pointer;
   background: var(--panel);
-  border: 0;
+  border: 1px solid var(--line);
   padding: 0;
   min-width: 0;
 }
@@ -311,7 +363,7 @@ section {
 
 .gallery-item:hover img {
   transform: scale(1.05);
-  filter: brightness(.75);
+  filter: brightness(.8);
 }
 
 .filters {
@@ -324,9 +376,9 @@ section {
 .filter {
   min-height: 42px;
   padding: 10px 17px;
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--text);
+  border: 1px solid #777;
+  background: #191916;
+  color: #fff !important;
   cursor: pointer;
   font-size: 12px;
   touch-action: manipulation;
@@ -335,14 +387,16 @@ section {
 .filter.active,
 .filter:hover {
   background: var(--gold);
-  color: #111;
+  color: #111 !important;
   border-color: var(--gold);
 }
+
+/* Увеличение фотографий */
 
 .lightbox {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,.94);
+  background: rgba(0,0,0,.96);
   z-index: 50;
   display: none;
   align-items: center;
@@ -363,7 +417,7 @@ section {
 .lightbox button {
   position: absolute;
   background: transparent;
-  color: white;
+  color: #fff;
   border: 0;
   font-size: 35px;
   cursor: pointer;
@@ -384,6 +438,8 @@ section {
   right: 20px;
 }
 
+/* Блоки с фотографиями */
+
 .split {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -399,6 +455,8 @@ section {
   background: #22211e;
 }
 
+/* Преимущества */
+
 .features {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -409,18 +467,22 @@ section {
 .feature {
   border-top: 1px solid var(--line);
   padding-top: 15px;
+  color: #fff;
 }
 
 .feature strong {
   display: block;
   margin-bottom: 6px;
+  color: #fff;
 }
 
 .feature p {
   font-size: 13px;
-  color: var(--muted);
+  color: #c8c8c1 !important;
   line-height: 1.7;
 }
+
+/* Контакты */
 
 .contact-grid {
   display: grid;
@@ -434,14 +496,16 @@ section {
 }
 
 .contact-item small {
-  color: var(--gold);
+  color: var(--gold) !important;
   letter-spacing: 2px;
   font-size: 10px;
+  font-weight: 800;
 }
 
 .contact-item p {
   margin-top: 5px;
   font-size: 17px;
+  color: #fff !important;
 }
 
 .map {
@@ -452,12 +516,172 @@ section {
   flex-direction: column;
   justify-content: center;
   min-height: 300px;
+  color: #fff;
 }
+
+/* Форма записи */
+
+.booking {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px;
+  background: #1b1b19 !important;
+  border: 1px solid #55554c !important;
+  border-radius: 18px;
+  color: #fff !important;
+}
+
+.booking h2 {
+  color: #fff !important;
+}
+
+.booking-intro {
+  color: #d0d0c8 !important;
+  margin-bottom: 30px;
+}
+
+.booking-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.booking-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.booking-field.full {
+  grid-column: 1 / -1;
+}
+
+.booking-field label {
+  color: #fff !important;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.booking-field input,
+.booking-field select,
+.booking-field textarea {
+  width: 100%;
+  min-height: 51px;
+  padding: 15px;
+  background: #10100f !important;
+  border: 1px solid #77776d !important;
+  border-radius: 9px;
+  color: #fff !important;
+  font: inherit;
+  outline: none;
+}
+
+.booking-field input::placeholder,
+.booking-field textarea::placeholder {
+  color: #aaa99f !important;
+  opacity: 1;
+}
+
+.booking-field input:focus,
+.booking-field select:focus,
+.booking-field textarea:focus {
+  border-color: var(--gold) !important;
+  box-shadow: 0 0 0 2px rgba(226,189,122,.18);
+}
+
+.booking-field textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.booking-field select {
+  cursor: pointer;
+}
+
+.booking-field select option,
+.booking-field select optgroup {
+  background: #171715;
+  color: #fff;
+}
+
+.date-picker-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.date-picker-wrapper input {
+  cursor: pointer;
+  color-scheme: dark;
+  padding-right: 48px;
+}
+
+.date-picker-wrapper::after {
+  content: "▣";
+  position: absolute;
+  right: 17px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gold);
+  pointer-events: none;
+  font-size: 19px;
+}
+
+.date-picker-wrapper input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.booking-submit {
+  width: 100%;
+  margin-top: 25px;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+.booking-submit:disabled {
+  opacity: .7;
+  cursor: wait;
+}
+
+.booking-message {
+  display: none;
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 9px;
+  line-height: 1.5;
+}
+
+.booking-message.success {
+  display: block;
+  background: #183326 !important;
+  color: #c4f4d2 !important;
+}
+
+.booking-message.error {
+  display: block;
+  background: #3a2020 !important;
+  color: #ffd0d0 !important;
+}
+
+.booking-note {
+  margin-top: 15px;
+  font-size: 12px;
+  color: #c0c0b8 !important;
+  line-height: 1.5;
+}
+
+/* Подвал */
 
 footer {
   padding: 30px 0;
   border-top: 1px solid var(--line);
   margin-top: 30px;
+  background: #10100f;
 }
 
 .footer-inner {
@@ -469,35 +693,29 @@ footer {
 }
 
 footer p {
-  font-size: 11px;
-  color: var(--muted);
+  font-size: 12px;
+  color: #c4c4bd !important;
 }
 
 .note {
-  font-size: 11px;
-  color: #85837b;
+  font-size: 12px;
+  color: #c4c4bd !important;
   margin-top: 18px;
 }
 
-.service-card {
-  display: block;
-  text-decoration: none;
-  color: inherit;
-  transition: transform .3s ease, border-color .3s ease;
-}
+/* Доступность и фокус */
 
-.service-card:hover {
-  transform: translateY(-6px);
-  border-color: var(--gold);
-}
-
-.service-card .card-body > span {
-  display: inline-block;
-  margin-top: 15px;
-  color: var(--gold);
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--gold-hover);
+  outline-offset: 3px;
 }
 
 /* Планшеты */
+
 @media(max-width:850px) {
   .nav {
     padding: 15px 0;
@@ -524,6 +742,7 @@ footer p {
 }
 
 /* Телефоны */
+
 @media(max-width:560px) {
   body {
     font-size: 14px;
@@ -700,6 +919,18 @@ footer p {
     padding: 22px;
   }
 
+  .booking {
+    padding: 23px 17px;
+  }
+
+  .booking-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-field.full {
+    grid-column: auto;
+  }
+
   .footer-inner {
     flex-direction: column;
     align-items: flex-start;
@@ -711,4 +942,112 @@ footer p {
   }
 
   .lightbox {
-    padding: 12
+    padding: 12px;
+  }
+
+  .lightbox img {
+    max-width: 100%;
+    max-height: 78vh;
+  }
+
+  .lightbox .prev {
+    left: 2px;
+  }
+
+  .lightbox .next {
+    right: 2px;
+  }
+
+  .lightbox .close {
+    top: 8px;
+    right: 8px;
+  }
+}
+
+/* Очень маленькие экраны */
+
+@media(max-width:360px) {
+  .container {
+    width: calc(100% - 26px);
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  .nav-links {
+    gap: 8px 12px;
+  }
+
+  .nav-links a {
+    font-size: 9px;
+  }
+
+  h1 {
+    font-size: 33px;
+  }
+
+  h2 {
+    font-size: 26px;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-item img {
+    height: 135px;
+  }
+}
+
+/* Плавный переход между страницами */
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: page-out .35s ease-in both;
+}
+
+::view-transition-new(root) {
+  animation: page-in .55s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@keyframes page-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+    filter: blur(3px);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+```
