@@ -1,14 +1,15 @@
 ```css
 :root {
-  --bg: #121311;
-  --bg-section: #191a17;
-  --panel: #20211d;
-  --panel-hover: #292a25;
-  --text: #d5d4ce;
-  --muted: #aaa9a1;
-  --gold: #d8b77c;
-  --gold-hover: #ebcea0;
-  --line: #41423b;
+  --bg: #101113;
+  --bg-section: #17191c;
+  --panel: #202328;
+  --panel-hover: #2b3036;
+  --text: #e2e4e7;
+  --muted: #aeb4bb;
+  --gold: #d6ad68;
+  --gold-hover: #edc987;
+  --line: #3b4149;
+  --button-dark: #292e34;
 }
 
 * {
@@ -61,7 +62,7 @@ button {
 /* ШАПКА */
 
 header {
-  background: #141512;
+  background: #15171a;
   border-bottom: 1px solid var(--line);
   position: sticky;
   top: 0;
@@ -99,7 +100,7 @@ header {
   font-size: 11px;
   letter-spacing: 1.2px;
   text-transform: uppercase;
-  color: #c4c3bc;
+  color: #c5cbd1;
   transition: color .2s;
 }
 
@@ -122,9 +123,9 @@ header {
   display: flex;
   align-items: center;
   background:
-    linear-gradient(90deg, rgba(0,0,0,.9), rgba(0,0,0,.35)),
+    linear-gradient(90deg, rgba(0,0,0,.88), rgba(0,0,0,.32)),
     url('https://717detailing.com/assets/hero-car-DSLdKBKS.jpg') center/cover;
-  background-color: #191a17;
+  background-color: #202328;
 }
 
 .hero-content {
@@ -178,7 +179,7 @@ p {
 }
 
 .lead {
-  color: #c2c1ba;
+  color: #c5cbd1;
   max-width: 620px;
   margin: 22px 0 30px;
   font-size: 16px;
@@ -194,7 +195,7 @@ p {
   min-height: 48px;
   padding: 14px 24px;
   background: var(--gold);
-  color: #191914 !important;
+  color: #171717 !important;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: .8px;
@@ -202,26 +203,26 @@ p {
   text-align: center;
   transition: .2s;
   border: 1px solid var(--gold);
-  border-radius: 3px;
+  border-radius: 4px;
   cursor: pointer;
 }
 
 .btn:hover {
   background: var(--gold-hover);
   border-color: var(--gold-hover);
-  color: #191914 !important;
+  color: #171717 !important;
 }
 
 .btn-outline {
-  background: #292a25;
+  background: #292e34;
   color: var(--text) !important;
-  border: 1px solid #77786e;
+  border: 1px solid #68717b;
 }
 
 .btn-outline:hover {
   color: var(--gold) !important;
   border-color: var(--gold);
-  background: #33342e;
+  background: #353b43;
 }
 
 .buttons {
@@ -262,11 +263,13 @@ section[style*="background"] {
   border: 1px solid var(--line);
   overflow: hidden;
   transition: .25s;
+  border-radius: 5px;
 }
 
 .card:hover {
   transform: translateY(-4px);
   border-color: var(--gold);
+  background: var(--panel-hover);
 }
 
 .card img {
@@ -275,7 +278,7 @@ section[style*="background"] {
   object-fit: cover;
   object-position: center;
   display: block;
-  background: #242520;
+  background: #292e34;
 }
 
 .card-body {
@@ -305,7 +308,7 @@ section[style*="background"] {
 
 .page-hero {
   padding: 85px 0 65px;
-  background: linear-gradient(110deg, #24251f, #171814);
+  background: linear-gradient(110deg, #292e34, #17191c);
 }
 
 .page-hero p {
@@ -331,6 +334,7 @@ section[style*="background"] {
   border: 1px solid var(--line);
   padding: 0;
   min-width: 0;
+  border-radius: 4px;
 }
 
 .gallery-item img {
@@ -339,7 +343,7 @@ section[style*="background"] {
   object-fit: cover;
   object-position: center;
   display: block;
-  background: #242520;
+  background: #292e34;
   transition: .3s;
 }
 
@@ -362,10 +366,10 @@ section[style*="background"] {
 button.filter {
   min-height: 44px;
   padding: 10px 19px;
-  border: 1px solid #696a60;
-  border-radius: 3px;
-  background: #292a25;
-  color: #d5d4ce;
+  border: 1px solid #626c77;
+  border-radius: 4px;
+  background: #292e34;
+  color: #e2e4e7;
   cursor: pointer;
   font-size: 12px;
   font-weight: 700;
@@ -376,8 +380,8 @@ button.filter {
 .filter:hover,
 .filters button:hover,
 button.filter:hover {
-  background: #393a33;
-  color: var(--gold);
+  background: #3a414a;
+  color: var(--gold-hover);
   border-color: var(--gold);
 }
 
@@ -385,7 +389,7 @@ button.filter:hover {
 .filters button.active,
 button.filter.active {
   background: var(--gold);
-  color: #191914;
+  color: #171717;
   border-color: var(--gold);
 }
 
@@ -401,7 +405,7 @@ button.filter.active {
 .lightbox {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,.95);
+  background: rgba(0,0,0,.96);
   z-index: 50;
   display: none;
   align-items: center;
@@ -421,9 +425,9 @@ button.filter.active {
 
 .lightbox button {
   position: absolute;
-  background: #292a25;
+  background: #292e34;
   color: var(--text);
-  border: 1px solid #696a60;
+  border: 1px solid #68717b;
   border-radius: 4px;
   font-size: 30px;
   cursor: pointer;
@@ -463,7 +467,7 @@ button.filter.active {
   min-height: 350px;
   max-height: 520px;
   object-fit: cover;
-  background: #242520;
+  background: #292e34;
 }
 
 /* ПРЕИМУЩЕСТВА */
@@ -529,6 +533,7 @@ button.filter.active {
   flex-direction: column;
   justify-content: center;
   min-height: 300px;
+  border-radius: 5px;
 }
 
 /* ПОДВАЛ */
@@ -537,7 +542,7 @@ footer {
   padding: 30px 0;
   border-top: 1px solid var(--line);
   margin-top: 30px;
-  background: #141512;
+  background: #15171a;
 }
 
 .footer-inner {
@@ -589,13 +594,14 @@ input,
 select,
 textarea {
   color: var(--text);
-  background: #292a25;
-  border: 1px solid #696a60;
+  background: #292e34;
+  border: 1px solid #626c77;
+  border-radius: 4px;
 }
 
 input::placeholder,
 textarea::placeholder {
-  color: #aaa9a1;
+  color: #aeb4bb;
   opacity: 1;
 }
 
@@ -609,8 +615,8 @@ textarea:focus {
 input:disabled,
 select:disabled,
 textarea:disabled {
-  color: #888980;
-  background: #20211d;
+  color: #9299a1;
+  background: #202328;
 }
 
 /* ТАБЛИЦЫ И СПИСКИ */
@@ -634,7 +640,7 @@ th {
 }
 
 tr:nth-child(even) {
-  background: #1a1b17;
+  background: #1b1e22;
 }
 
 /* ПЛАНШЕТЫ */
