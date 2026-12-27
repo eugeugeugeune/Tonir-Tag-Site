@@ -4,8 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11110f">
 <title>Онлайн-запись — TONIR TAG</title>
-<meta name="description" content="Онлайн-запись в TONIR TAG, Таганрог.">
+<meta name="description" content="Онлайн-запись на услуги TONIR TAG в Таганроге.">
 <link rel="stylesheet" href="style.css">
 
 <style>
@@ -61,6 +62,12 @@
 
 .booking-field select {
     cursor: pointer;
+}
+
+.booking-field select option,
+.booking-field select optgroup {
+    background: #141719;
+    color: #fff;
 }
 
 .date-picker-wrapper {
@@ -169,7 +176,7 @@
 <form class="booking" id="bookingForm">
 <div class="section-label">TONIR TAG / BOOKING</div>
 <h2>ЗАПИСАТЬСЯ НА УСЛУГУ</h2>
-<p class="booking-intro">Заполните форму, чтобы выбрать удобное время посещения.</p>
+<p class="booking-intro">Выберите услугу, дату и удобное время посещения.</p>
 
 <div class="booking-grid">
 
@@ -192,11 +199,29 @@
 <label for="service">Выберите услугу *</label>
 <select id="service" name="service" required>
 <option value="">Выберите услугу</option>
-<option>Полировка кузова</option>
-<option>Керамическое покрытие</option>
-<option>Химчистка салона</option>
-<option>Оклейка плёнкой</option>
-<option>Комплексный детейлинг</option>
+
+<optgroup label="Атермальная защитная тонировка">
+<option value="Атермальная тонировка 2 боковых стёкол — 4 000 ₽">2 боковых стекла — 4 000 ₽</option>
+<option value="Атермальная тонировка лобового стекла — 6 000 ₽">Лобовое стекло — 6 000 ₽</option>
+</optgroup>
+
+<optgroup label="Тонировка">
+<option value="Тонирование задней полусферы — 8 000 ₽">Задняя полусфера — 8 000 ₽</option>
+<option value="Тонирование 2 боковых стёкол — 4 000 ₽">2 боковых стекла — 4 000 ₽</option>
+</optgroup>
+
+<optgroup label="Бронирование кузова и стёкол">
+<option value="Бронирование кузова — 4 000 ₽">Бронирование кузова — 4 000 ₽</option>
+<option value="Бронирование лобового стекла PPF — 18 000 ₽">Бронирование лобового стекла PPF — 18 000 ₽</option>
+<option value="Бронирование оптики полиуретановой плёнкой — 4 000 ₽">Бронирование оптики (2 фары) — 4 000 ₽</option>
+</optgroup>
+
+<optgroup label="Детейлинг и уход">
+<option value="Полировка и керамика — 35 000 ₽">Полировка и керамика — 35 000 ₽</option>
+<option value="Полировка кузова — 15 000 ₽">Полировка кузова — 15 000 ₽</option>
+<option value="Химчистка салона автомобиля — 12 000 ₽">Химчистка салона — 12 000 ₽</option>
+</optgroup>
+
 </select>
 </div>
 
@@ -275,7 +300,8 @@ href="https://yandex.ru/maps/?text=Таганрог%20Мариупольское
 <footer>
 <div class="container footer-inner">
 <a class="logo" href="index.html">TONIR <span>TAG</span></a>
-<p>Демонстрационный сайт · Таганрог</p>
+<p>TONIR TAG · Таганрог</p>
+<p>TONIR TAG © 2026</p>
 </div>
 </footer>
 
@@ -294,14 +320,11 @@ const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
 
 dateInput.min = localToday;
 
-// Открываем календарь при нажатии на всю область поля
 dateInput.addEventListener("click", function() {
     if (typeof dateInput.showPicker === "function") {
         try {
             dateInput.showPicker();
-        } catch (error) {
-            // Браузер может не разрешить повторное открытие календаря
-        }
+        } catch (error) {}
     }
 });
 
@@ -351,7 +374,10 @@ dateInput.addEventListener("change", function() {
     timeSelect.disabled = true;
     timeSelect.innerHTML = '<option value="">Загружаем время...</option>';
 
-    if (!dateInput.value) return;
+    if (!dateInput.value) {
+        timeSelect.innerHTML = '<option value="">Сначала выберите дату</option>';
+        return;
+    }
 
     const oldScript = document.getElementById("availabilityScript");
     if (oldScript) oldScript.remove();
@@ -392,6 +418,12 @@ form.addEventListener("submit", async function(event) {
         return;
     }
 
+    if (!data.service || !data.name || !data.phone || !data.date) {
+        message.className = "booking-message error";
+        message.textContent = "Заполните все обязательные поля.";
+        return;
+    }
+
     submitButton.disabled = true;
     submitButton.textContent = "ОТПРАВКА...";
 
@@ -407,7 +439,7 @@ form.addEventListener("submit", async function(event) {
 
         message.className = "booking-message success";
         message.textContent =
-            "Заявка отправлена! Спасибо. Ожидайте звонка для подтверждения записи.";
+            "Запрос отправлен. Спасибо! Дождитесь подтверждения записи от студии.";
 
         form.reset();
         dateInput.min = localToday;
