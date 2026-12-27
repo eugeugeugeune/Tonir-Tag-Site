@@ -1,71 +1,93 @@
 ```css
+/* =========================================
+   TONIR TAG — GLOBAL STYLES
+   GRAPHITE / GOLD
+========================================= */
+
 :root {
   --bg: #111210;
   --bg-section: #191a17;
   --panel: #22231f;
   --panel-hover: #2d2e28;
+
   --text: #c9c9c2;
-  --muted: #999b93;
+  --muted: #a4a59d;
+
   --gold: #c9a66b;
   --gold-hover: #dfbd83;
+
   --line: #41423b;
   --button-dark: #30312c;
+
+  --radius: 5px;
+  --transition: .25s ease;
 }
 
+/* RESET */
+
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 90px;
-  -webkit-text-size-adjust: 100%;
 }
 
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: "Manrope", "Segoe UI", Arial, sans-serif;
-  line-height: 1.65;
+  font-family: "Manrope", Arial, sans-serif;
   font-size: 15px;
+  line-height: 1.65;
   overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
 
-img {
-  max-width: 100%;
-  height: auto;
+body,
+button,
+input,
+textarea,
+select {
+  font-family: "Manrope", Arial, sans-serif;
 }
 
 a {
   color: inherit;
   text-decoration: none;
-  -webkit-tap-highlight-color: transparent;
+  transition: var(--transition);
 }
 
 button {
   font: inherit;
-  color: var(--text);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
 }
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul {
+  list-style-position: inside;
+}
+
+/* CONTAINER */
 
 .container {
-  width: min(1180px, calc(100% - 48px));
-  margin: auto;
+  width: min(1180px, calc(100% - 44px));
+  margin: 0 auto;
 }
 
-/* ШАПКА */
+/* HEADER */
 
 header {
-  background: #171815;
-  border-bottom: 1px solid var(--line);
   position: sticky;
   top: 0;
-  z-index: 20;
+  z-index: 1000;
+  background: rgba(17,18,16,.96);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(12px);
 }
 
 .nav {
@@ -73,15 +95,15 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 25px;
 }
 
 .logo {
-  font-size: 22px;
+  font-size: 23px;
   font-weight: 800;
-  letter-spacing: 3px;
+  letter-spacing: 2px;
+  color: var(--text);
   white-space: nowrap;
-  color: #c9c9c2;
 }
 
 .logo span {
@@ -90,17 +112,14 @@ header {
 
 .nav-links {
   display: flex;
-  gap: 25px;
   align-items: center;
-  flex-wrap: wrap;
+  gap: 25px;
 }
 
 .nav-links a {
-  font-size: 11px;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  color: #b7b8b0;
-  transition: color .2s;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
 }
 
 .nav-links a:hover,
@@ -110,256 +129,71 @@ header {
 
 .phone {
   color: var(--gold);
-  font-size: 13px;
-  font-weight: 800;
+  font-weight: 700;
+  font-size: 14px;
   white-space: nowrap;
 }
 
-/* ГЛАВНЫЙ ЭКРАН */
-
-.hero {
-  min-height: 620px;
-  display: flex;
-  align-items: center;
-  background:
-    linear-gradient(90deg, rgba(0,0,0,.88), rgba(0,0,0,.32)),
-    url('https://717detailing.com/assets/hero-car-DSLdKBKS.jpg') center/cover;
-  background-color: #22231f;
+.phone:hover {
+  color: var(--gold-hover);
 }
 
-.hero-content {
-  padding: 90px 0;
-  max-width: 780px;
-}
-
-.eyebrow,
-.section-label {
-  color: var(--gold);
-  font-size: 11px;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  margin-bottom: 18px;
-}
-
-h1,
-h2,
-h3 {
-  color: #d0d0c9;
-  font-family: "Manrope", "Segoe UI", Arial, sans-serif;
-  font-weight: 800;
-  line-height: 1.12;
-  overflow-wrap: anywhere;
-}
-
-h1 {
-  font-size: clamp(36px, 7vw, 76px);
-  max-width: 780px;
-  letter-spacing: -2px;
-}
-
-h1 span {
-  color: var(--gold);
-}
-
-h2 {
-  font-size: clamp(29px, 5vw, 49px);
-  letter-spacing: -1.3px;
-}
-
-h3 {
-  font-size: clamp(19px, 2.5vw, 25px);
-  letter-spacing: -.4px;
-}
-
-p {
-  color: inherit;
-  overflow-wrap: break-word;
-}
-
-.lead {
-  color: #b5b6ae;
-  max-width: 620px;
-  margin: 22px 0 30px;
-  font-size: 16px;
-  line-height: 1.8;
-}
-
-/* КНОПКИ */
+/* BUTTONS */
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 48px;
-  padding: 14px 24px;
+  padding: 13px 25px;
   background: var(--gold);
-  color: #171713 !important;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: .8px;
-  text-transform: uppercase;
-  text-align: center;
-  transition: .2s;
+  color: #171711;
   border: 1px solid var(--gold);
-  border-radius: 4px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .3px;
+  text-align: center;
   cursor: pointer;
+  transition: var(--transition);
 }
 
 .btn:hover {
   background: var(--gold-hover);
   border-color: var(--gold-hover);
-  color: #171713 !important;
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
 }
 
 .btn-outline {
-  background: #30312c;
-  color: #c9c9c2 !important;
-  border: 1px solid #55564e;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
 }
 
 .btn-outline:hover {
-  color: var(--gold-hover) !important;
+  background: var(--panel-hover);
+  color: var(--gold);
   border-color: var(--gold);
-  background: #3a3b34;
 }
 
-.buttons {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
 }
 
-/* СЕКЦИИ */
+/* SECTIONS */
 
 section {
   padding: 85px 0;
 }
 
-section[style*="background"] {
-  background-color: var(--bg-section) !important;
-}
-
-.section-head {
-  margin-bottom: 35px;
-}
-
-.muted {
-  color: var(--muted) !important;
-}
-
-/* КАРТОЧКИ УСЛУГ */
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.card {
-  min-width: 0;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  overflow: hidden;
-  transition: .25s;
-  border-radius: 5px;
-}
-
-.card:hover {
-  transform: translateY(-4px);
-  border-color: var(--gold);
-  background: var(--panel-hover);
-}
-
-.card img {
-  width: 100%;
-  height: 230px;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-  background: #30312c;
-}
-
-.card-body {
-  padding: 23px;
-  background: var(--panel);
-}
-
-.card-body h3 {
-  color: #d0d0c9;
-}
-
-.card p {
-  color: #a6a79f;
-  font-size: 13px;
-  margin-top: 10px;
-  line-height: 1.75;
-}
-
-.price {
-  color: var(--gold);
-  font-size: 18px;
-  font-weight: 800;
-  margin-top: 18px;
-}
-
-/* ВНУТРЕННИЕ СТРАНИЦЫ */
-
-.page-hero {
-  padding: 85px 0 65px;
-  background: linear-gradient(110deg, #292a25, #191a17);
-}
-
-.page-hero p {
-  color: var(--muted);
-  max-width: 650px;
-  margin-top: 17px;
-  line-height: 1.8;
-}
-
-/* ГАЛЕРЕЯ */
-
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 13px;
-}
-
-.gallery-item {
-  position: relative;
-  overflow: hidden;
-  cursor: pointer;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  padding: 0;
-  min-width: 0;
-  border-radius: 4px;
-}
-
-.gallery-item img {
-  width: 100%;
-  height: 260px;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-  background: #30312c;
-  transition: .3s;
-}
-
-.gallery-item:hover img {
-  transform: scale(1.05);
-  filter: brightness(.78);
-}
-
-/* ФИЛЬТРЫ ГАЛЕРЕИ */
-
-.filters {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin: 25px 0 35px;
-}
-
-.filter,
-.filters button,
-button.filter {
-  min-height: 44px
+section:nth-of-type(even) {
+  background: var(--bg
