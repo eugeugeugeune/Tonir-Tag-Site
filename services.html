@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#11110f">
 <title>Услуги и цены — TONIR TAG</title>
-<meta name="description" content="Атермальная тонировка, бронирование кузова, PPF, полировка и химчистка автомобилей в Таганроге.">
+<meta name="description" content="Тонировка, бронирование кузова, PPF, полировка, керамика и химчистка автомобилей в Таганроге.">
 <link rel="stylesheet" href="style.css">
 
 <style>
@@ -33,7 +33,10 @@
     justify-content: space-between;
     align-items: center;
     gap: 15px;
+    text-decoration: none;
+    color: inherit;
     transition: .3s;
+    min-width: 0;
 }
 .price-item:hover {
     border-color: var(--gold);
@@ -69,8 +72,20 @@
     .price-item {
         padding: 19px;
     }
+    .price-name {
+        font-size: 14px;
+    }
     .price-value {
         font-size: 17px;
+    }
+}
+@media(max-width:380px) {
+    .price-item {
+        gap: 8px;
+        padding: 15px;
+    }
+    .price-value {
+        font-size: 15px;
     }
 }
 </style>
@@ -107,21 +122,21 @@
 <h2>🌡 Атермальная защитная <span>тонировка по ГОСТу</span></h2>
 <div class="price-list">
 
-<div class="price-item">
+<a class="price-item" href="service.html?type=tint">
 <div>
 <div class="price-name">Атермальная тонировка 2 боковых стёкол</div>
 <div class="price-description">2 стекла</div>
 </div>
 <div class="price-value">4 000 ₽</div>
-</div>
+</a>
 
-<div class="price-item">
+<a class="price-item" href="service.html?type=tint">
 <div>
 <div class="price-name">Атермальная тонировка лобового стекла</div>
 <div class="price-description">1 стекло</div>
 </div>
 <div class="price-value">6 000 ₽</div>
-</div>
+</a>
 
 </div>
 </div>
@@ -130,21 +145,21 @@
 <h2>🚘 <span>Тонировка</span></h2>
 <div class="price-list">
 
-<div class="price-item">
+<a class="price-item" href="service.html?type=tint">
 <div>
 <div class="price-name">Тонирование задней полусферы</div>
 <div class="price-description">3 стекла</div>
 </div>
 <div class="price-value">8 000 ₽</div>
-</div>
+</a>
 
-<div class="price-item">
+<a class="price-item" href="service.html?type=tint">
 <div>
 <div class="price-name">Тонирование 2 боковых стёкол</div>
 <div class="price-description">2 стекла</div>
 </div>
 <div class="price-value">4 000 ₽</div>
-</div>
+</a>
 
 </div>
 </div>
@@ -153,12 +168,12 @@
 <h2>🛡 <span>Бронирование кузова</span></h2>
 <div class="price-list">
 
-<div class="price-item">
+<a class="price-item" href="service.html?type=film">
 <div>
 <div class="price-name">Бронирование кузова</div>
 </div>
 <div class="price-value">4 000 ₽</div>
-</div>
+</a>
 
 </div>
 </div>
@@ -167,12 +182,12 @@
 <h2>🔰 Бронирование <span>плёнкой PPF</span></h2>
 <div class="price-list">
 
-<div class="price-item">
+<a class="price-item" href="service.html?type=film">
 <div>
 <div class="price-name">Бронирование лобового стекла</div>
 </div>
 <div class="price-value">18 000 ₽</div>
-</div>
+</a>
 
 </div>
 </div>
@@ -181,13 +196,13 @@
 <h2>✨ Бронирование <span>полиуретановой плёнкой</span></h2>
 <div class="price-list">
 
-<div class="price-item">
+<a class="price-item" href="service.html?type=film">
 <div>
 <div class="price-name">Бронирование оптики</div>
 <div class="price-description">2 фары</div>
 </div>
 <div class="price-value">4 000 ₽</div>
-</div>
+</a>
 
 </div>
 </div>
@@ -196,12 +211,12 @@
 <h2>💎 <span>Детейлинг</span></h2>
 <div class="price-list">
 
-<div class="price-item">
+<a class="price-item" href="service.html?type=ceramic">
 <div>
 <div class="price-name">Полировка и керамика</div>
 </div>
 <div class="price-value">35 000 ₽</div>
-</div>
+</a>
 
 </div>
 </div>
@@ -210,12 +225,12 @@
 <h2>🔧 <span>Полировка</span></h2>
 <div class="price-list">
 
-<div class="price-item">
+<a class="price-item" href="service.html?type=polishing">
 <div>
 <div class="price-name">Полировка кузова</div>
 </div>
 <div class="price-value">15 000 ₽</div>
-</div>
+</a>
 
 </div>
 </div>
@@ -224,12 +239,12 @@
 <h2>🧽 <span>Химчистка</span></h2>
 <div class="price-list">
 
-<div class="price-item">
+<a class="price-item" href="service.html?type=cleaning">
 <div>
 <div class="price-name">Химчистка салона автомобиля</div>
 </div>
 <div class="price-value">12 000 ₽</div>
-</div>
+</a>
 
 </div>
 </div>
