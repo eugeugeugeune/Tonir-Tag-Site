@@ -99,3 +99,13 @@ table{color:#f2f4f5!important}th{background:#22272b!important;color:var(--gold)!
 .feature-number,.contact-label,.contact-link{color:#e4c487!important}
 .map-card{border-color:#414b52!important}
 @media(max-width:700px){.about-image{max-height:300px}.feature-grid{grid-template-columns:1fr}}
+
+
+/* Final page palette normalization */
+main section[style*="background"], section[style*="background:#191916"], section[style*="background:#191a17"]{background:#191c1f!important}
+.gallery-section{background:#111315!important}
+.gallery .gallery-item{background:#22272b!important;border-color:#414b52!important}
+.gallery-note{background:#22272b!important;color:#c0c8ce!important;border-left-color:#d6b477!important}
+.filters .filter{background:#292f34!important;color:#f2f4f5!important;border-color:#626d75!important}
+.filters .filter:hover{background:#353e44!important;color:#edcc91!important;border-color:#d6b477!important}
+.filters .filter.active{background:#d6b477!important;color:#171a1d!important;border-color:#d6b477!important}
