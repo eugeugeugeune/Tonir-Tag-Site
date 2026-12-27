@@ -87,3 +87,15 @@ table{color:#f2f4f5!important}th{background:#22272b!important;color:var(--gold)!
 @media(max-width:900px){.nav{gap:14px}.nav-links{gap:12px}.phone{display:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.container{width:calc(100% - 30px)}section{padding:52px 0}.nav{align-items:flex-start;flex-direction:column;padding:14px 0;gap:12px}.nav-links{width:100%;gap:9px 16px}.nav-links a{font-size:12px}.hero{min-height:440px}.hero-content{padding-block:48px}.hero h1{font-size:clamp(34px,10vw,52px)}.cards,.contact-grid,.split{grid-template-columns:1fr}.split{gap:24px}.card img{height:210px}.footer-inner{align-items:flex-start;flex-direction:column;gap:10px}.booking-dialog,.booking-box{padding:23px 17px!important}.contact-card{padding:22px}}
 @media(max-width:420px){.buttons{flex-direction:column;align-items:stretch}.buttons .btn{width:100%}.nav-links{gap:8px 12px}.nav-links a{font-size:11px}}
+
+
+/* Page-specific contrast corrections */
+.gallery-hero,.about-hero,.contacts-hero{background:linear-gradient(135deg,#20262b,#111315)!important}
+.gallery-hero p,.about-hero p,.about-text p,.about-cta p,.contacts-hero p{color:#c0c8ce!important}
+.filters .filter{color:#f2f4f5!important}
+.filters .filter.active{color:#171a1d!important}
+.gallery-note,.feature,.contact-card,.contact-bottom{background:#22272b!important;border-color:#414b52!important}
+.feature p,.contact-card p,.contact-bottom{color:#c0c8ce!important}
+.feature-number,.contact-label,.contact-link{color:#e4c487!important}
+.map-card{border-color:#414b52!important}
+@media(max-width:700px){.about-image{max-height:300px}.feature-grid{grid-template-columns:1fr}}
