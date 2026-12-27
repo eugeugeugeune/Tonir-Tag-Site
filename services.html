@@ -1,328 +1,105 @@
-
+```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0c0c0c">
+<meta name="theme-color" content="#111210">
+<meta name="description" content="Каталог услуг и цены TONIR TAG — детейлинг, тонировка, полировка и защита автомобиля в Таганроге.">
 <title>Услуги и цены — TONIR TAG</title>
-<meta name="description" content="Полный прайс TONIR TAG: тонировка, бронирование пленкой, полировка, керамика и химчистка в Таганроге.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 
 <style>
-* { box-sizing: border-box; }
-
-body {
-    font-family: 'Manrope', Arial, sans-serif;
-    overflow-x: hidden;
+.catalog-intro {
+  padding: 75px 0 55px;
+  background: linear-gradient(120deg,#292a25,#111210);
 }
-
-.price-hero {
-    padding: 85px 0 55px;
-    background: linear-gradient(135deg, #171714, #090909);
+.catalog-intro h1 {
+  max-width: 800px;
+  font-size: clamp(34px,5vw,58px);
 }
-
-.price-hero h1 {
-    font-size: clamp(32px, 6vw, 58px);
-    line-height: 1.12;
-    overflow-wrap: anywhere;
+.catalog-intro .lead {
+  max-width: 650px;
 }
-
-.price-hero p {
-    max-width: 650px;
-    line-height: 1.7;
+.catalog-section {
+  padding: 55px 0 85px;
 }
-
-.price-section {
-    padding: 55px 0;
+.catalog-heading {
+  margin-bottom: 30px;
 }
-
-.price-group {
-    margin-bottom: 48px;
+.catalog-heading h2 {
+  margin-bottom: 10px;
 }
-
-.price-group h2 {
-    font-size: clamp(21px, 3vw, 29px);
-    margin-bottom: 20px;
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 23px;
 }
-
-.price-list {
-    display: grid;
-    gap: 12px;
+.catalog-card {
+  background: #22231f;
+  border: 1px solid #41423b;
+  border-radius: 5px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: .25s ease;
 }
-
-.price-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    padding: 20px 22px;
-    background: #171715;
-    border: 1px solid #30302b;
-    border-radius: 10px;
-    color: #fff;
-    text-decoration: none;
-    transition: .2s ease;
+.catalog-card:hover {
+  border-color: #c9a66b;
+  transform: translateY(-4px);
 }
-
-.price-item:hover {
-    border-color: #c5a15b;
-    transform: translateY(-2px);
+.catalog-image {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: #30312c;
 }
-
-.price-name {
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 1.5;
+.catalog-body {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
-
-.price-description {
-    display: block;
-    margin-top: 5px;
-    color: #999;
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 1.5;
+.catalog-category {
+  color: #c9a66b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
 }
-
-.price-value {
-    flex-shrink: 0;
-    color: #c5a15b;
-    font-size: 18px;
-    font-weight: 800;
-    white-space: nowrap;
+.catalog-card h3 {
+  color: #d5d5ce;
+  font-size: 18px;
+  line-height: 1.4;
+  margin-bottom: 12px;
 }
-
-.price-arrow {
-    color: #c5a15b;
-    margin-left: 8px;
+.catalog-description {
+  color: #a4a59d;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 20px;
 }
-
-.price-note {
-    margin-top: 30px;
-    padding: 20px;
-    background: #171715;
-    border-left: 3px solid #c5a15b;
-    color: #aaa;
-    line-height: 1.7;
-    font-size: 13px;
+.catalog-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 15px;
+  border-top: 1px solid #41423b;
 }
-
-.price-cta {
-    padding: 55px 0;
-    background: #191916;
+.catalog-price {
+  color: #c9a66b;
+  font-size: 20px;
+  font-weight: 800;
+  white-space: nowrap;
 }
-
-@media(max-width: 600px) {
-    .price-hero {
-        padding: 55px 0 35px;
-    }
-
-    .price-section {
-        padding: 38px 0;
-    }
-
-    .price-item {
-        padding: 16px;
-        gap: 10px;
-    }
-
-    .price-name {
-        font-size: 14px;
-    }
-
-    .price-description {
-        font-size: 12px;
-    }
-
-    .price-value {
-        font-size: 15px;
-    }
-
-    .price-arrow {
-        display: none;
-    }
-}
-</style>
-</head>
-
-<body>
-
-<header>
-    <div class="container nav">
-        <a class="logo" href="index.html">TONIR <span>TAG</span></a>
-
-        <nav class="nav-links">
-            <a href="index.html">Главная</a>
-            <a class="active" href="services.html">Услуги</a>
-            <a href="gallery.html">Галерея</a>
-            <a href="about.html">О студии</a>
-            <a href="contacts.html">Контакты</a>
-        </nav>
-
-        <a class="phone" href="tel:+79289880093">+7 928 988-00-93</a>
-    </div>
-</header>
-
-<main>
-
-<section class="price-hero">
-    <div class="container">
-        <div class="section-label">TONIR TAG / PRICE LIST</div>
-        <h1>УСЛУГИ И <span>ЦЕНЫ</span></h1>
-        <p class="muted" style="margin-top:20px">
-            Профессиональная тонировка, защита кузова,
-            полировка и уход за автомобилем.
-            Нажмите на услугу, чтобы узнать подробности.
-        </p>
-    </div>
-</section>
-
-<section class="price-section">
-    <div class="container">
-
-        <div class="price-group">
-            <h2>АТЕРМАЛЬНАЯ ТОНИРОВКА</h2>
-            <div class="price-list">
-
-                <a class="price-item" href="service.html?type=tint_side_thermal">
-                    <span class="price-name">
-                        Атермальная защитная тонировка по ГОСТу — 2 боковых стекла
-                        <span class="price-description">Атермальная пленка для боковых стекол</span>
-                    </span>
-                    <span class="price-value">4 000 ₽ <span class="price-arrow">→</span></span>
-                </a>
-
-                <a class="price-item" href="service.html?type=tint_windshield">
-                    <span class="price-name">
-                        Атермальная тонировка лобового стекла
-                        <span class="price-description">Защита от солнечного тепла и излучения</span>
-                    </span>
-                    <span class="price-value">6 000 ₽ <span class="price-arrow">→</span></span>
-                </a>
-
-            </div>
-        </div>
-
-        <div class="price-group">
-            <h2>ТОНИРОВКА СТЕКОЛ</h2>
-            <div class="price-list">
-
-                <a class="price-item" href="service.html?type=tint_rear">
-                    <span class="price-name">
-                        Тонировка задней полусферы
-                        <span class="price-description">Тонирование задних стекол автомобиля</span>
-                    </span>
-                    <span class="price-value">8 000 ₽ <span class="price-arrow">→</span></span>
-                </a>
-
-                <a class="price-item" href="service.html?type=tint_two_sides">
-                    <span class="price-name">
-                        Тонировка 2 боковых стекол
-                        <span class="price-description">Качественная тонировка боковых стекол</span>
-                    </span>
-                    <span class="price-value">4 000 ₽ <span class="price-arrow">→</span></span>
-                </a>
-
-            </div>
-        </div>
-
-        <div class="price-group">
-            <h2>БРОНИРОВАНИЕ И ЗАЩИТА ПЛЕНКОЙ</h2>
-            <div class="price-list">
-
-                <a class="price-item" href="service.html?type=body_film">
-                    <span class="price-name">
-                        Бронирование кузова
-                        <span class="price-description">Защитная пленка для лакокрасочного покрытия</span>
-                    </span>
-                    <span class="price-value">4 000 ₽ <span class="price-arrow">→</span></span>
-                </a>
-
-                <a class="price-item" href="service.html?type=windshield_ppf">
-                    <span class="price-name">
-                        Бронирование лобового стекла PPF
-                        <span class="price-description">Защита стекла от сколов и повреждений</span>
-                    </span>
-                    <span class="price-value">18 000 ₽ <span class="price-arrow">→</span></span>
-                </a>
-
-                <a class="price-item" href="service.html?type=headlight_film">
-                    <span class="price-name">
-                        Бронирование оптики (2 фары)
-                        <span class="price-description">Защитная пленка для автомобильных фар</span>
-                    </span>
-                    <span class="price-value">4 000 ₽ <span class="price-arrow">→</span></span>
-                </a>
-
-            </div>
-        </div>
-
-        <div class="price-group">
-            <h2>ДЕТЕЙЛИНГ И УХОД</h2>
-            <div class="price-list">
-
-                <a class="price-item" href="service.html?type=ceramic">
-                    <span class="price-name">
-                        Полировка + керамика
-                        <span class="price-description">Восстановление блеска и защитное покрытие</span>
-                    </span>
-                    <span class="price-value">35 000 ₽ <span class="price-arrow">→</span></span>
-                </a>
-
-                <a class="price-item" href="service.html?type=polishing">
-                    <span class="price-name">
-                        Полировка кузова
-                        <span class="price-description">Удаление мелких дефектов и восстановление блеска</span>
-                    </span>
-                    <span class="price-value">15 000 ₽ <span class="price-arrow">→</span></span>
-                </a>
-
-                <a class="price-item" href="service.html?type=cleaning">
-                    <span class="price-name">
-                        Химчистка салона
-                        <span class="price-description">Глубокая очистка интерьера автомобиля</span>
-                    </span>
-                    <span class="price-value">12 000 ₽ <span class="price-arrow">→</span></span>
-                </a>
-
-            </div>
-        </div>
-
-        <div class="price-note">
-            Для уточнения деталей и записи свяжитесь с нами по телефону.
-            Итоговая стоимость может зависеть от автомобиля и объема работ.
-        </div>
-
-    </div>
-</section>
-
-<section class="price-cta">
-    <div class="container">
-        <div class="section-label">BOOK YOUR VISIT</div>
-        <h2>ГОТОВЫ ОБНОВИТЬ СВОЙ АВТОМОБИЛЬ?</h2>
-        <p class="muted" style="margin:15px 0 25px">
-            Свяжитесь с нами и выберите удобное время.
-        </p>
-        <div class="buttons">
-            <a class="btn" href="contacts.html">Записаться ↗</a>
-            <a class="btn btn-outline" href="tel:+79289880093">Позвонить</a>
-        </div>
-    </div>
-</section>
-
-</main>
-
-<footer>
-    <div class="container footer-inner">
-        <a class="logo" href="index.html">TONIR <span>TAG</span></a>
-        <p>Детейлинг · Таганрог</p>
-        <p>TONIR TAG © 2026</p>
-    </div>
-</footer>
-
-</body>
-</html>
+.catalog-bottom .btn {
+  padding: 10px 14px;
+  min-height: 42px;
+  font-size: 11
